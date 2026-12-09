@@ -3,34 +3,49 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farhan Sadat | Software Portfolio</title>
-<meta name="description" content="Farhan Sadat’s software portfolio: applications, technical notes, and project demos.">
+<meta name="description" content="Explore Farhan Sadat’s software projects, case studies, and interactive demos.">
 <meta property="og:title" content="Farhan Sadat | Software Portfolio">
-<meta property="og:description" content="Explore Farhan Sadat’s software projects, technical choices, and source code.">
+<meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=5"><script defer src="./projects.js?v=5"></script><script defer src="./app.js?v=5"></script><script defer src="./orbit.js?v=5"></script>
+<link rel="stylesheet" href="./style.css?v=6"><script defer src="./projects.js?v=6"></script><script defer src="./app.js?v=6"></script><script defer src="./emblem.js?v=6"></script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-<header><div class="wrap bar"><a class="brand" href="#" aria-label="Farhan Sadat home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button type="button" id="theme" aria-pressed="false">Light mode</button></nav></div></header>
-<main id="home">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy"><p class="eyebrow hero-label"><span></span> Farhan Sadat / Software portfolio</p>
-<h1 id="hero-title">Software<br>in <em>orbit.</em></h1>
-<p class="lede">A portfolio of working software. Explore the interfaces, the engineering behind them, and live demos you can use.</p>
-<div class="hero-actions"><a class="primary" href="#work">Explore projects</a><a class="secondary" href="#project/luna">View Luna</a></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Farhan Sadat home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+<button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light theme"><span aria-hidden="true">◐</span><span class="theme-label">Light</span></button>
+</div></header>
+<main id="content" tabindex="-1">
+<div id="home">
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div><p class="eyebrow"><span class="signal"></span> Software portfolio</p>
+    <h1 id="hero-title" tabindex="-1">Farhan<br><em>Sadat.</em></h1>
+    <p class="lede">I build web applications that make everyday tasks easier.</p>
+    <div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="https://github.com/farhansadat">GitHub</a></div></div>
+    <figure class="specimen">
+      <div class="stage" aria-hidden="true"><div class="orbital-ring"></div><div class="medallion"><i></i><i></i><i></i><i></i><div class="face"><img src="./assets/afghan-emblem.svg" width="480" height="480" alt=""></div></div></div>
+      <figcaption><span>Afghanistan <small>Historic tricolor emblem</small></span><button id="emblem-motion" type="button" class="secondary motion" hidden>Pause motion</button></figcaption>
+    </figure>
+  </section>
+  <section class="manifest">
+    <div class="wrap manifest-inner"><div><p class="eyebrow">Work</p><h2>See what I’ve built.</h2><p>Browse the project library for live demos, screenshots, and notes on how each project works.</p><a class="secondary" href="#projects">Browse the project library</a></div>
+    <div class="manifest-list"><div><strong>Live demos</strong><p>Try the interface before reading the code.</p></div><div><strong>Case studies</strong><p>See what each app does and how it was built.</p></div><div><strong>Source code</strong><p>Go straight to the repository.</p></div></div></div>
+  </section>
+  <section class="wrap about" id="about">
+    <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
+    <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul></div>
+  </section>
 </div>
-<figure class="orbital" aria-label="Three-dimensional orbital illustration">
-<div class="orbit-grid"></div><div class="orbit-halo"></div><div class="orbit-fallback"></div><canvas id="orbit" aria-hidden="true"></canvas>
-<div class="orbit-label" aria-hidden="true"><span class="orbit-dot"></span> ORBITAL STUDY <span class="orbit-rule"></span> FS / 2050</div>
-<div class="orbit-corner corner-tl"></div><div class="orbit-corner corner-br"></div><button id="orbit-motion" type="button" class="orbit-motion" hidden>Pause motion</button>
-</figure>
+<section class="wrap library" id="projects" aria-labelledby="projects-title" hidden>
+  <p class="eyebrow">Project library</p><h1 id="projects-title" tabindex="-1">Projects<span>.</span></h1>
+  <p class="lede">Explore working applications, try the demos, or get into the code.</p>
+  <details class="filter-panel"><summary>Search and filter</summary><div class="filters"><label>Search<input type="search" id="search" placeholder="Search projects" autocomplete="off"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Technology<select id="tech"><option value="">Any stack</option></select></label></div></details>
+  <p id="count" class="project-count" role="status"></p><div id="grid" class="grid"></div>
 </section>
-<section class="wrap work" id="work" tabindex="-1"><p class="eyebrow">PROJECT GALLERY</p><h2>Selected work<span class="accent-mark">.</span></h2><p class="muted">Explore the projects, filter by stack, or go straight to a live demo.</p>
-<div class="filters"><label>Search<input type="search" id="search" placeholder="Search projects" autocomplete="off"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Technology<select id="tech"><option value="">Any stack</option></select></label></div>
-<p id="count" class="muted" role="status"></p><div id="grid" class="grid"></div><noscript><p>Enable JavaScript to filter projects, or <a href="https://luna-try-demo.gentleoats16.chatgpt.site/" target="_blank" rel="noopener noreferrer">open the Luna demo directly</a>.</p></noscript></section>
-<section class="wrap extras"><article id="about"><p class="eyebrow">ABOUT</p><h2>Farhan Sadat</h2><p class="muted">This portfolio documents my software projects. Each entry describes its purpose, the technology behind it, and where to find the source.</p></article><article id="contact"><p class="eyebrow">CONTACT</p><h2>Get in touch</h2><p id="contact-copy" class="muted">No public contact details are listed.</p></article></section>
+<section class="wrap detail" id="detail" hidden></section>
+<noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<main class="wrap detail" id="detail" hidden></main>
-<footer><div class="wrap"><span>FARHAN SADAT / SOFTWARE PORTFOLIO</span><a href="#work">Project index</a></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="https://github.com/farhansadat">GitHub</a></div></div></footer>
 </body></html>

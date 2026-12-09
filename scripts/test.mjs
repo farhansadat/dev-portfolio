@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'orbit.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'emblem.js', 'assets/icon.svg', 'assets/afghan-emblem.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -20,4 +20,8 @@ for (const p of context.PORTFOLIO.projects) {
   for (const url of [p.repository,p.demo].filter(Boolean)) assert.equal(new URL(url).protocol,'https:');
   if (p.image && !/^https:\/\//.test(p.image)) await access(new URL(p.image,root));
 }
+assert.match(html, /id="projects"/);
+assert.match(html, /href="#projects"/);
+assert.match(html, /id="emblem-motion"/);
+assert(ids.has('luna') && ids.has('portfolio'));
 console.log('Build assets and project catalog passed.');
