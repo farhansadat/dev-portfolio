@@ -95,22 +95,23 @@ function route() {
   const isDetail = path.startsWith('project/'), isLibrary = path === 'projects';
   detail.hidden = !isDetail;
   library.hidden = !isLibrary;
-  home.hidden = isDetail || isLibrary;
-  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : '#home';
+  home.hidden = isDetail || isLibrary || path === 'sound';
+  byId('sound').hidden = path !== 'sound';
+  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : '#home';
   for (const item of document.querySelectorAll('nav a')) {
     if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
   if (!isDetail) {
-    document.title = (isLibrary ? 'Projects | Farhan Sadat' : 'Farhan Sadat | Software Portfolio');
+    document.title = isLibrary ? 'Projects | Farhan Sadat' : path === 'sound' ? 'Listening Room | Farhan Sadat' : 'Farhan Sadat | Software Portfolio';
     if (isLibrary) {
       if (previousPath) byId('projects-title').focus({preventScroll: true});
       scrollTo(0, 0);
     } else if (path === 'sound') {
       requestAnimationFrame(() => {
         const sound = byId('sound');
-        sound.querySelector('h2').focus({preventScroll: true});
-        sound.scrollIntoView();
+        if (previousPath) sound.querySelector('h1').focus({preventScroll: true});
+        scrollTo(0,0);
       });
     } else if (path === 'about') {
       const about = byId('about');

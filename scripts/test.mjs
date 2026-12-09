@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -39,3 +39,11 @@ for(const song of songs){
   assert(peak>100 && peak<32000,'Audio should contain unclipped sound');
 }
 console.log('Five original stereo tracks passed.');
+const discovery = {URL};
+vm.runInNewContext(await readFile(new URL('discovery.js',root),'utf8'),discovery);
+const normalize = discovery.PORTFOLIO_DISCOVERY.normalize;
+const track = {id:'855cb4ec-3ea3-4928-923f-6d4104800784',category:'music',title:'Jazz Cantina',creator:'Mazelo Nostra',url:'https://prod-1.storage.jamendo.com/?trackid=1227396&format=mp32',foreign_landing_url:'https://www.jamendo.com/track/1227396',license:'by-sa',license_version:'3.0',license_url:'https://creativecommons.org/licenses/by-sa/3.0/',duration:255000};
+assert.equal(normalize(track)?.licenseName,'CC BY-SA 3.0');
+assert.equal(normalize(track)?.duration,255);
+for(const patch of [{category:'podcast'},{mature:true},{url:'http://jamendo.com/file'},{url:'https://jamendo.com.evil.invalid/file'},{license:'by-nc'},{creator:''},{license_url:'https://creativecommons.org/licenses/by/3.0/'}]) assert.equal(normalize({...track,...patch}),null);
+console.log('Open catalog source and license rules passed.');

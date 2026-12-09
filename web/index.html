@@ -8,14 +8,14 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=7"><script defer src="./projects.js?v=7"></script><script defer src="./app.js?v=7"></script><script defer src="./signature.js?v=7"></script>
-<script defer src="./tracks.js?v=7"></script><script defer src="./vinyl.js?v=7"></script>
+<link rel="stylesheet" href="./style.css?v=8"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=8"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=8"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Farhan Sadat home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#sound">Music</a></nav>
 <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light theme"><span aria-hidden="true">◐</span><span class="theme-label">Light</span></button>
 </div></header>
 <main id="content" tabindex="-1">
@@ -30,9 +30,11 @@
       <figcaption><span>Code in motion <small>A 3D circuit-inspired mark</small></span><button id="signature-motion" type="button" class="secondary motion" hidden>Pause motion</button></figcaption>
     </figure>
   </section>
-  <section class="manifest">
-    <div class="wrap manifest-inner"><div><p class="eyebrow">Work</p><h2>See what I’ve built.</h2><p>Browse the project library for live demos, screenshots, and notes on how each project works.</p><a class="secondary" href="#projects">Browse the project library</a></div>
-    <div class="manifest-list"><div><strong>Live demos</strong><p>Try the interface before reading the code.</p></div><div><strong>Case studies</strong><p>See what each app does and how it was built.</p></div><div><strong>Source code</strong><p>Go straight to the repository.</p></div></div></div>
+  <section class="manifest" aria-labelledby="tour-title">
+    <div class="wrap manifest-inner"><div><p class="eyebrow">Project walkthrough</p><h2 id="tour-title">Take Luna for a spin.</h2><p>Start with the dashboard or see how the demo was built.</p>
+    <div class="tour-options" role="group" aria-label="Walkthrough mode"><button class="secondary" type="button" aria-pressed="true" data-tour="demo">Try it</button><button class="secondary" type="button" aria-pressed="false" data-tour="build">How it works</button></div></div>
+    <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
+    <a class="secondary" id="tour-link" href="#project/luna">Open Luna’s case study</a></article></div>
   </section>
   <section class="wrap about" id="about">
     <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
@@ -47,8 +49,18 @@
 </section>
 <section class="wrap detail" id="detail" hidden></section>
 <section class="listening" id="sound" aria-labelledby="sound-title" hidden><div class="wrap listening-inner">
-<div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Sound on, if you want</p><h2 id="sound-title" tabindex="-1">The listening room.</h2><p class="muted">Pick an instrumental or play a track from your device. Every new track you play adds a sleeve to your crate.</p></div>
-<div class="turntable" id="turntable">
+<div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Discover music</p><h1 id="sound-title" tabindex="-1">The listening <br>room<span>.</span></h1><p class="muted">Search for a mood, title, or artist. Play a record to add its sleeve to your crate.</p></div>
+<div class="record-shop">
+  <form id="music-search" class="music-search" role="search" aria-label="Music catalog">
+    <label for="music-query">Find a record</label><div class="music-field"><input type="search" id="music-query" maxlength="80" placeholder="Try jazz or a favorite artist" required><button class="primary" type="submit">Search</button></div>
+  </form>
+  <div class="stations" role="group" aria-label="Browse by mood"><button type="button" class="secondary" data-station="jazz">Late-night jazz</button><button type="button" class="secondary" data-station="ambient">Ambient</button><button type="button" class="secondary" data-station="piano">Piano</button><button type="button" class="secondary" data-station="electronic">Electronic</button></div>
+  <p class="catalog-credit"><a href="https://openverse.org/" target="_blank" rel="noopener noreferrer">Openverse</a> indexes open-license music, not the full commercial catalog.</p>
+  <p id="music-status" class="music-status muted" role="status">Pick a mood or search by title, artist, or genre.</p><button class="secondary view-deck" id="view-deck" type="button" hidden>View turntable</button>
+  <ol id="music-results" class="music-results" aria-label="Search results"></ol>
+  <details class="queue-panel" id="queue-panel"><summary>Queue <span id="queue-count">0</span></summary><p id="queue-empty" class="muted">Use Queue to line up a track, then press Next on the turntable.</p><ol id="music-queue" aria-label="Queued tracks"></ol></details>
+</div>
+<div class="turntable" id="turntable" role="region" aria-label="Turntable" tabindex="-1">
   <div class="deck">
     <div class="record-bay" aria-hidden="true"><div class="platter"><div class="disc"><div class="record-label">FS<small>STEREO</small></div></div></div><div class="tonearm"></div></div>
     <div class="crate"><div class="crate-head"><strong>Record crate</strong><span id="crate-count">0 played</span></div>
@@ -56,7 +68,7 @@
     </div>
   </div>
   <div class="console">
-    <div class="now"><div><p class="eyebrow">On the turntable</p><p id="track-title">Select a track</p><p id="track-style" class="muted"></p></div><button id="record-play" class="primary" type="button">Play</button></div>
+    <div class="now"><div><p class="eyebrow">On the turntable</p><p id="track-title">Select a track</p><p id="track-style" class="muted"></p><div id="track-credits" class="track-credits" hidden></div></div><button id="record-play" class="primary" type="button">Play</button></div>
     <div class="scrub"><span id="elapsed" aria-hidden="true">0:00</span><input id="seek" type="range" min="0" max="0" step="any" value="0" aria-label="Track position" disabled><span id="duration" aria-hidden="true">0:00</span></div>
     <div class="deck-controls"><label>Choose a track<select id="track-select"></select></label><div class="transport"><button type="button" class="secondary" id="track-prev" aria-label="Previous track">Prev</button><button type="button" class="secondary" id="track-next" aria-label="Next track">Next</button></div></div>
     <div class="deck-controls deck-extras"><label class="volume">Volume<input type="range" min="0" max="1" step=".05" value=".45" id="record-volume"></label><label class="local-tracks"><span>Add your own audio</span><input id="local-tracks" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac" multiple aria-describedby="local-note"></label></div>
@@ -64,8 +76,9 @@
     <audio id="record-audio" preload="none"></audio>
   </div>
 </div></div></section>
+<dialog id="site-jump" aria-labelledby="jump-title"><div class="jump-heading"><h2 id="jump-title">Jump to</h2><form method="dialog"><button class="secondary" type="submit">Close</button></form></div><label for="jump-query">Filter destinations</label><input id="jump-query" type="search" placeholder="Search pages and projects" autocomplete="off"><ul id="jump-links"></ul><p id="jump-empty" class="muted" hidden>No matching destinations.</p></dialog>
 <button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
 <noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button></div></div></footer>
 </body></html>

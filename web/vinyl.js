@@ -4,7 +4,8 @@
   const audio = $('record-audio'), panel = $('sound'), deck = $('turntable'), mini = $('mini-player');
   const select = $('track-select'), play = $('record-play'), seek = $('seek'), input = $('local-tracks'), status = $('record-status');
   const {songs, render} = globalThis.PORTFOLIO_RECORDS;
-  const tracks = [...songs], heard = new Set(), addedFiles = new Set();
+  const tracks = [...songs], heard = new Set(), addedFiles = new Set(), queue = [];
+  const credits = $('track-credits');
   let selected = tracks[0], loaded, currentUrl, onScreen = true, playRequest = 0;
   let count = 0;
   const stamp = time => !Number.isFinite(time) ? '0:00' : Math.floor(time/60) + ':' + String(Math.floor(time%60)).padStart(2,'0');
@@ -19,6 +20,15 @@
     $('track-title').textContent = selected.title;
     $('track-style').textContent = selected.style;
     deck.dataset.sleeve = selected.voice;
+    credits.replaceChildren();
+    credits.hidden = !selected.landing;
+    if (selected.landing) {
+      for (const [label, href] of [['Source recording',selected.landing],[selected.licenseName,selected.license]]) {
+        const a = document.createElement('a');
+        a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';
+        credits.append(a);
+      }
+    }
     $('track-prev').disabled = tracks.length < 2;
     $('track-next').disabled = tracks.length < 2;
   }
@@ -54,6 +64,24 @@
     $('crate-empty').hidden = true;
     $('crate-count').textContent = heard.size + ' played';
   }
+  function updateQueue() {
+    const list=$('music-queue');
+    $('queue-count').textContent=String(queue.length);
+    $('queue-empty').hidden=!!queue.length;
+    list.replaceChildren();
+    for(const track of queue){
+      const li=document.createElement('li'), name=document.createElement('span');
+      const now=document.createElement('button'), remove=document.createElement('button');
+      name.textContent=track.title;
+      now.type=remove.type='button';now.textContent='Play';remove.textContent='Remove';
+      now.className=remove.className='secondary';
+      now.setAttribute('aria-label','Play queued '+track.title);
+      remove.setAttribute('aria-label','Remove '+track.title+' from queue');
+      now.addEventListener('click',()=>choose(track,true));
+      remove.addEventListener('click',()=>{queue.splice(queue.indexOf(track),1);updateQueue();});
+      li.append(name,now,remove);list.append(li);
+    }
+  }
   function choose(track, start) {
     if (!track) return;
     if (selected !== track) {
@@ -65,29 +93,33 @@
       updateTrack();
       reflectProgress();
     }
-    if (start) requestPlayback();
+    if (start) {
+      const queued=queue.indexOf(track);
+      if(queued>=0){queue.splice(queued,1);updateQueue();}
+      requestPlayback();
+    }
   }
   async function requestPlayback() {
     const token = ++playRequest;
     status.textContent = '';
     try {
       if (loaded !== selected) {
-        const source = selected.file || render(selected);
-        const url = URL.createObjectURL(source);
+        const url = selected.stream || URL.createObjectURL(selected.file || render(selected));
         if (currentUrl) URL.revokeObjectURL(currentUrl);
-        currentUrl = url;
+        currentUrl = selected.stream ? null : url;
         audio.src = url;
         loaded = selected;
       }
       await audio.play();
     } catch (error) {
       if (token !== playRequest || error?.name === 'AbortError') return;
-      status.textContent = 'This audio could not play. Try a different file or track.';
+      status.textContent = selected.stream ? 'This recording could not play here. Open the source recording or try another result.' : 'This audio could not play. Try a different file or track.';
       sounding = false;
       reflectPlay();
     }
   }
   function step(direction) {
+    if(direction>0 && queue.length){choose(queue[0],true);return;}
     const index = tracks.indexOf(selected);
     choose(tracks[(index + direction + tracks.length) % tracks.length],true);
   }
@@ -117,7 +149,8 @@
   });
   for (const event of ['pause','ended','waiting','error']) audio.addEventListener(event,()=>{
     sounding = false;reflectPlay();
-    if (event === 'ended' && loaded === selected) status.textContent = loaded.title + ' finished. Choose another record.';
+    if (event === 'ended' && loaded === selected) status.textContent = loaded.title + (queue.length ? ' finished. Press Next for the queue.' : ' finished. Choose another record.');
+    if (event === 'error' && loaded === selected && loaded.stream) status.textContent = 'This recording could not play here. Open the source recording or try another result.';
   });
   for (const event of ['loadedmetadata','timeupdate','durationchange','emptied']) audio.addEventListener(event,reflectProgress);
   input.addEventListener('change',()=>{
@@ -139,6 +172,20 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry])=>{onScreen=entry.isIntersecting;reflectPlay();},{threshold:.1}).observe(deck);
   }
-  panel.hidden = false;
-  updateTrack();reflectProgress();reflectPlay();
+  function register(track) {
+    const existing = tracks.find(entry=>entry.id===track.id);
+    if(existing)return existing;
+    tracks.push(track);addOption(track);
+    return track;
+  }
+  globalThis.PORTFOLIO_PLAYER = {
+    play(track) {choose(register(track),true);},
+    enqueue(track) {
+      const entry=register(track);
+      if(queue.includes(entry))return false;
+      queue.push(entry);updateQueue();
+      return true;
+    }
+  };
+  updateTrack();updateQueue();reflectProgress();reflectPlay();
 })();

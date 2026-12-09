@@ -11,9 +11,9 @@ A browsable index of my software projects. Each entry explains what the project 
 
 The live Luna demo uses the original dashboard UI with fictional data, no sign-in, and browser-local edits. AI and receipt uploads are disabled in this public demo. See the [rebuild instructions](demos/luna/README.md). The original Luna application is maintained separately.
 
-The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Theme preference is stored in the browser.
+The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Music search calls the public Openverse API from the browser; selected audio streams directly from its provider. Theme preference is stored in the browser.
 
-The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room has a vinyl player, five original browser-synthesized instrumentals, and clickable sleeves for the tracks played in the current visit. Visitors can also play their own device files; no audio is uploaded or played automatically. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
+The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
 ## Run locally
 
@@ -42,7 +42,9 @@ The build produces `dist/`. Tests check JavaScript syntax, local build assets, a
 | `web/projects.js` | Project catalog, status, visuals, repository and demo links |
 | `web/app.js` | Gallery search, filters, project detail views, and theme |
 | `web/signature.js` | Coding mark animation and motion controls |
-| `web/tracks.js` and `web/vinyl.js` | Original instrumental synthesis and interactive vinyl player |
+| `web/tracks.js` and `web/vinyl.js` | Original instrumental synthesis, queue, and interactive vinyl player |
+| `web/discovery.js` | Openverse search, safe source filtering, and attribution |
+| `web/explore.js` | Project walkthrough and quick navigation |
 | `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |
