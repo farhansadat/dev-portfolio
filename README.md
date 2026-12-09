@@ -20,6 +20,8 @@ The homepage has a pointer-responsive 3D coding mark with pause and reduced-moti
 
 The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled particle field; Circuit Tiles, a solvable lights-out puzzle; Pixel Studio, a tiny drawing canvas with undo and PNG export; and Pocket Terminal, a small set of portfolio shortcuts. Music can continue playing while you explore.
 
+Decorative particles respect reduced-motion preferences and can be turned off in the footer.
+
 ## Run locally
 
 ```bash

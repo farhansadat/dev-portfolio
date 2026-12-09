@@ -8,10 +8,11 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=11"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=11"></script><script defer src="./signature.js?v=8"></script>
+<link rel="stylesheet" href="./style.css?v=12"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=11"></script><script defer src="./signature.js?v=8"></script>
 <script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=11"></script>
 <script defer src="./playroom.js?v=10"></script>
 <script defer src="./pixels.js?v=11"></script>
+<script defer src="./ambient.js?v=12"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -32,7 +33,7 @@
       <figcaption><span>Code in motion <small>A 3D circuit-inspired mark</small></span><button id="signature-motion" type="button" class="secondary motion" hidden>Pause motion</button></figcaption>
     </figure>
   </section>
-  <section class="manifest" aria-labelledby="tour-title">
+  <section class="manifest ambient-surface" aria-labelledby="tour-title"><div class="ambient ambient-left" aria-hidden="true"></div>
     <div class="wrap manifest-inner"><div><p class="eyebrow">Project walkthrough</p><h2 id="tour-title">Take Luna for a spin.</h2><p>Start with the dashboard or see how the demo was built.</p>
     <div class="tour-options" role="group" aria-label="Walkthrough mode"><button class="secondary" type="button" aria-pressed="true" data-tour="demo">Try it</button><button class="secondary" type="button" aria-pressed="false" data-tour="build">How it works</button></div></div>
     <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
@@ -45,7 +46,8 @@
     <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul></div>
   </section>
 </div>
-<section class="wrap library" id="projects" aria-labelledby="projects-title" hidden>
+<section class="wrap library ambient-surface" id="projects" aria-labelledby="projects-title" hidden>
+  <div class="ambient" aria-hidden="true"></div>
   <p class="eyebrow">Project library</p><h1 id="projects-title" tabindex="-1">Projects<span>.</span></h1>
   <p class="lede">Explore working applications, try the demos, or get into the code.</p>
   <details class="filter-panel"><summary>Search and filter</summary><div class="filters"><label>Search<input type="search" id="search" placeholder="Search projects" autocomplete="off"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Technology<select id="tech"><option value="">Any stack</option></select></label></div></details>
@@ -85,7 +87,7 @@
     </div>
   </div>
 </section>
-<section class="listening" id="sound" aria-labelledby="sound-title" hidden><div class="wrap listening-inner">
+<section class="listening ambient-surface" id="sound" aria-labelledby="sound-title" hidden><div class="ambient" aria-hidden="true"></div><div class="wrap listening-inner">
 <div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Discover music</p><h1 id="sound-title" tabindex="-1">The listening <br>room<span>.</span></h1><p class="muted">Search for a mood, title, or artist. Play a record to add its sleeve to your crate.</p></div>
 <div class="record-shop">
   <form id="music-search" class="music-search" role="search" aria-label="Music catalog">
@@ -123,5 +125,5 @@
 <button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
 <noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button><button type="button" id="ambient-motion" aria-label="Animate decorative particles" aria-pressed="true" hidden>Particles: on</button></div></div></footer>
 </body></html>
