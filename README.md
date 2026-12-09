@@ -15,6 +15,8 @@ The portfolio is a static site: it loads the project catalog locally and filters
 
 The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has a walnut-style turntable with a hinged dust cover that opens during playback, Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
+The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled particle field; Circuit Tiles, a solvable lights-out puzzle; and Pocket Terminal, a small set of portfolio shortcuts. Music can continue playing while you explore.
+
 ## Run locally
 
 ```bash
@@ -45,6 +47,7 @@ The build produces `dist/`. Tests check JavaScript syntax, local build assets, a
 | `web/tracks.js` and `web/vinyl.js` | Original instrumental synthesis, queue, and interactive vinyl player |
 | `web/discovery.js` | Openverse search, safe source filtering, and attribution |
 | `web/explore.js` | Project walkthrough and quick navigation |
+| `web/playroom.js` | Particle sandbox, circuit puzzle, and terminal shortcuts |
 | `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |

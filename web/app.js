@@ -95,18 +95,22 @@ function route() {
   const isDetail = path.startsWith('project/'), isLibrary = path === 'projects';
   detail.hidden = !isDetail;
   library.hidden = !isLibrary;
-  home.hidden = isDetail || isLibrary || path === 'sound';
+  home.hidden = isDetail || isLibrary || path === 'sound' || path === 'play';
+  byId('play').hidden = path !== 'play';
   byId('sound').hidden = path !== 'sound';
-  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : '#home';
+  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : path === 'play' ? '#play' : '#home';
   for (const item of document.querySelectorAll('nav a')) {
     if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
   if (!isDetail) {
-    document.title = isLibrary ? 'Projects | Farhan Sadat' : path === 'sound' ? 'Listening Room | Farhan Sadat' : 'Farhan Sadat | Software Portfolio';
+    document.title = isLibrary ? 'Projects | Farhan Sadat' : path === 'sound' ? 'Listening Room | Farhan Sadat' : path === 'play' ? 'Playroom | Farhan Sadat' : 'Farhan Sadat | Software Portfolio';
     if (isLibrary) {
       if (previousPath) byId('projects-title').focus({preventScroll: true});
       scrollTo(0, 0);
+    } else if (path === 'play') {
+      if (previousPath) byId('play-title').focus({preventScroll: true});
+      scrollTo(0,0);
     } else if (path === 'sound') {
       requestAnimationFrame(() => {
         const sound = byId('sound');

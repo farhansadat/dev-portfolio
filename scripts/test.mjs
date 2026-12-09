@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -50,3 +50,17 @@ console.log('Open catalog source and license rules passed.');
 
 assert.match(html, /class="dust-cover"/);
 assert.match(await readFile(new URL('style.css',root),'utf8'), /\.record-open \.dust-cover/);
+const games = {};
+vm.runInNewContext(await readFile(new URL('playroom.js',root),'utf8'),games);
+const {flipMask,boardFrom}=games.PORTFOLIO_CIRCUIT;
+assert.equal(flipMask(0),(1<<0)|(1<<1)|(1<<4));
+assert.equal(flipMask(15),(1<<15)|(1<<14)|(1<<11));
+assert.equal(flipMask(5),(1<<5)|(1<<1)|(1<<9)|(1<<4)|(1<<6));
+for(const mask of [1,512,0b0001010011100110,65535]){
+  let lights=boardFrom(mask);
+  assert(lights>0);
+  for(let i=0;i<16;i++)if(mask&(1<<i))lights^=flipMask(i);
+  assert.equal(lights,0);
+}
+assert.match(html,/id="play"/);
+console.log('Circuit rules, solvable boards, and Playroom assets passed.');

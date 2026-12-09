@@ -8,14 +8,15 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=9"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=8"></script><script defer src="./signature.js?v=8"></script>
-<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=8"></script>
+<link rel="stylesheet" href="./style.css?v=10"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=10"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=10"></script>
+<script defer src="./playroom.js?v=10"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Farhan Sadat home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#sound">Music</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#sound">Music</a><a href="#play">Playroom</a></nav>
 <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light theme"><span aria-hidden="true">◐</span><span class="theme-label">Light</span></button>
 </div></header>
 <main id="content" tabindex="-1">
@@ -36,6 +37,7 @@
     <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
     <a class="secondary" id="tour-link" href="#project/luna">Open Luna’s case study</a></article></div>
   </section>
+  <section class="wrap play-teaser" aria-label="Portfolio playground"><div><p class="eyebrow"><span class="signal"></span> Take a break</p><h2>Play with the portfolio.</h2><p class="muted">Bend light, solve a circuit, or navigate from a retro console.</p></div><a class="secondary" href="#play">Enter the playroom</a></section>
   <section class="wrap about" id="about">
     <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
     <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul></div>
@@ -48,6 +50,32 @@
   <p id="count" class="project-count" role="status"></p><div id="grid" class="grid"></div>
 </section>
 <section class="wrap detail" id="detail" hidden></section>
+<section id="play" class="playroom" aria-labelledby="play-title" hidden>
+  <div class="wrap">
+    <div class="play-intro"><div><p class="eyebrow"><span class="signal"></span> Interactive lab</p><h1 id="play-title" tabindex="-1">The playroom<span>.</span></h1><p class="lede">A few experiments to play with. Put a record on, or start wherever you like.</p></div><a class="secondary" href="#sound">Put on a record</a></div>
+    <div class="toy-grid">
+      <article class="toy-card orbit-toy" aria-labelledby="field-title">
+        <p class="eyebrow">Particle sandbox</p><h2 id="field-title">Orbit Lab</h2><p class="muted" id="field-help">Move your pointer or tap the field to bend the particles. Arrow keys move the point of attraction.</p>
+        <canvas id="particle-field" tabindex="0" role="img" aria-label="Interactive particle field" aria-describedby="field-help"></canvas>
+        <div class="toy-controls" role="group" aria-label="Particle patterns">
+          <button type="button" class="secondary" data-field="orbit" aria-pressed="true">Orbit</button><button type="button" class="secondary" data-field="wave" aria-pressed="false">Wave</button><button type="button" class="secondary" data-field="nebula" aria-pressed="false">Nebula</button><button type="button" class="secondary field-pause" id="field-pause">Pause motion</button>
+        </div>
+      </article>
+      <article class="toy-card circuit-toy" aria-labelledby="circuit-title">
+        <p class="eyebrow">Logic game</p><h2 id="circuit-title">Circuit Tiles</h2><p class="muted" id="circuit-help">Switch off every light. Each tile flips itself and its neighbors. Use Tab or the arrow keys to move.</p>
+        <div id="circuit-board" class="circuit-board" role="group" aria-label="Circuit puzzle board" aria-describedby="circuit-help"></div>
+        <p class="muted toy-status" id="circuit-status" role="status"></p>
+        <div class="toy-controls"><button class="secondary" type="button" id="circuit-hint">Hint</button><button class="secondary" type="button" id="circuit-reset">Restart</button><button class="primary" type="button" id="circuit-new">New board</button></div>
+      </article>
+      <article class="toy-card console-toy" aria-labelledby="terminal-title">
+        <div><p class="eyebrow">Retro interface</p><h2 id="terminal-title">Pocket Terminal</h2><p class="muted">A command-line shortcut to the portfolio. Try <code>help</code>, <code>music</code>, or <code>theme</code>.</p>
+          <div class="toy-controls" role="group" aria-label="Example commands"><button type="button" class="secondary" data-command="help">help</button><button type="button" class="secondary" data-command="music">music</button><button type="button" class="secondary" data-command="theme">theme</button></div></div>
+        <div class="console-shell"><div class="console-bar"><span aria-hidden="true">● ● ●</span><strong>pocket-terminal</strong></div><div class="console-feed" id="console-feed" role="log" aria-label="Terminal output"><p>Ready. Type help to see available commands.</p></div>
+          <form id="console-form" class="console-entry"><label for="console-input" aria-label="Terminal command">›</label><input id="console-input" aria-label="Terminal command" placeholder="Type a command" maxlength="48" autocomplete="off" spellcheck="false"><button type="submit" class="secondary">Run</button></form></div>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="listening" id="sound" aria-labelledby="sound-title" hidden><div class="wrap listening-inner">
 <div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Discover music</p><h1 id="sound-title" tabindex="-1">The listening <br>room<span>.</span></h1><p class="muted">Search for a mood, title, or artist. Play a record to add its sleeve to your crate.</p></div>
 <div class="record-shop">
@@ -86,5 +114,5 @@
 <button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
 <noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button></div></div></footer>
 </body></html>

@@ -124,3 +124,29 @@ input[type=range]{accent-color:var(--accent);min-height:29px;padding:0;cursor:po
 .dust-cover i:last-child{position:absolute;bottom:-2px;left:43%;width:14%;height:4%;background:#c2cbb291;border-radius:0 0 4px 4px;border:1px solid #d6dac460}
 .record-open .dust-cover{transform:rotateX(85deg);background-color:#40564658;box-shadow:inset 0 1px 0 #f6f7e555,0 2px 6px #10151180}
 @media(prefers-reduced-motion:reduce){.dust-cover,.record-open .plinth .tonearm{transition:none}}
+
+/* Playroom */
+.play-teaser{padding-block:clamp(1.75rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;gap:1.2rem;border-bottom:1px solid var(--line)}
+.play-teaser h2{font-size:clamp(1.75rem,4vw,2.7rem);margin:.35rem 0 .45rem}.play-teaser>a{flex:none}
+.playroom{min-height:77vh;padding-block:clamp(2.6rem,6.6vw,5.25rem);background:var(--sub)}
+.play-intro{display:flex;justify-content:space-between;align-items:end;gap:1.25rem;margin-bottom:clamp(1.55rem,4vw,3rem)}
+.play-intro h1{font-size:clamp(3.2rem,7vw,7.2rem);line-height:.98;letter-spacing:-.07em;margin:.42rem 0 .8rem}.play-intro h1 span{color:var(--accent)}
+.play-intro>a{flex:none}
+.toy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.toy-card{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:clamp(1rem,3vw,1.55rem);display:flex;flex-direction:column;align-items:flex-start}
+.toy-card h2{font-size:clamp(1.65rem,3vw,2.65rem);margin:.32rem 0 .55rem}.toy-card>p.muted{max-width:50ch}
+.toy-controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}.toy-controls button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--solid)}.toy-controls button:disabled{opacity:.55;cursor:default}
+#particle-field{display:block;width:100%;height:clamp(180px,23vw,255px);margin-top:1rem;border:1px solid #48645b;border-radius:10px;cursor:crosshair;background:radial-gradient(ellipse at 50% 50%,#21413b,transparent 70%),repeating-linear-gradient(90deg,transparent 0 23px,#6ba4881c 23px 24px),repeating-linear-gradient(0deg,#101f20 0 23px,#6ba48827 23px 24px);touch-action:pan-y}#particle-field:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.circuit-board{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;width:min(100%,246px);margin:1rem 0 .75rem;align-self:center}
+.circuit-tile{min-width:0;min-height:44px;aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:grid;place-items:center}
+.circuit-tile span{display:block;width:32%;aspect-ratio:1;border:1px solid var(--muted);border-radius:50%;background:transparent}
+.circuit-tile[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}.circuit-tile[aria-pressed=true] span{background:var(--solid);border-color:var(--solid);box-shadow:0 0 12px #a9edcc90}
+.circuit-tile.hinted{outline:2px dashed #df932c;outline-offset:2px}.circuit-tile[aria-disabled=true]{cursor:default}
+.toy-status{min-height:1.5em;font-size:.92rem}
+.console-toy{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(1rem,5vw,3.8rem)}
+.console-toy code{font:500 .92em var(--mono);color:var(--accent)}
+.console-shell{border:1px solid #435b51;border-radius:10px;background:#0d1918;color:#bcead3;min-width:0;width:100%;font:.875rem/1.5 var(--mono)}
+.console-bar{display:flex;gap:.65rem;align-items:center;padding:.5rem .75rem;border-bottom:1px solid #435b51;color:#b6c8c0;font-size:.8rem}
+.console-bar span{color:#7cad94;letter-spacing:.08em}.console-feed{height:110px;overflow:auto;overflow-wrap:anywhere;padding:.6rem .75rem}.console-feed p+p{margin-top:.18rem}
+.console-entry{border-top:1px solid #435b51;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:.45rem .65rem;gap:.45rem}.console-entry input{background:#152522;color:#e3f7ed;border:1px solid #435b51}.console-entry input::placeholder{color:#b6c8c0}.console-entry button{color:#e3f7ed;border-color:#587467}
+@media(max-width:680px){.toy-grid,.console-toy{grid-template-columns:minmax(0,1fr)}.play-intro,.play-teaser{align-items:flex-start;flex-direction:column}.bar nav{flex-wrap:wrap;column-gap:clamp(.65rem,3vw,1.35rem)}}
