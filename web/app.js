@@ -106,6 +106,12 @@ function route() {
     if (isLibrary) {
       if (previousPath) byId('projects-title').focus({preventScroll: true});
       scrollTo(0, 0);
+    } else if (path === 'sound') {
+      requestAnimationFrame(() => {
+        const sound = byId('sound');
+        sound.querySelector('h2').focus({preventScroll: true});
+        sound.scrollIntoView();
+      });
     } else if (path === 'about') {
       const about = byId('about');
       const heading = about.querySelector('h2');

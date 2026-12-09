@@ -13,9 +13,7 @@ The live Luna demo uses the original dashboard UI with fictional data, no sign-i
 
 The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Theme preference is stored in the browser.
 
-The homepage features a CSS 3D medallion using the historic Afghan tricolor emblem. It has a pause control, respects reduced-motion preferences, and pauses offscreen. The dedicated project library is at `#projects`; Luna’s case study is at `#project/luna`.
-
-Emblem artwork extracted from the [CC0 flag vector on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(2004%E2%80%932021,_variant).svg) by Fry1989 and contributors. The vector’s flag background was removed for the medallion.
+The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room has a vinyl player, five original browser-synthesized instrumentals, and clickable sleeves for the tracks played in the current visit. Visitors can also play their own device files; no audio is uploaded or played automatically. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
 ## Run locally
 
@@ -43,7 +41,8 @@ The build produces `dist/`. Tests check JavaScript syntax, local build assets, a
 | `web/index.html` and `web/style.css` | Page structure, styling, and responsive layout |
 | `web/projects.js` | Project catalog, status, visuals, repository and demo links |
 | `web/app.js` | Gallery search, filters, project detail views, and theme |
-| `web/emblem.js` | Emblem animation controls and motion preferences |
+| `web/signature.js` | Coding mark animation and motion controls |
+| `web/tracks.js` and `web/vinyl.js` | Original instrumental synthesis and interactive vinyl player |
 | `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |

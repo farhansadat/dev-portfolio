@@ -8,7 +8,8 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=6"><script defer src="./projects.js?v=6"></script><script defer src="./app.js?v=6"></script><script defer src="./emblem.js?v=6"></script>
+<link rel="stylesheet" href="./style.css?v=7"><script defer src="./projects.js?v=7"></script><script defer src="./app.js?v=7"></script><script defer src="./signature.js?v=7"></script>
+<script defer src="./tracks.js?v=7"></script><script defer src="./vinyl.js?v=7"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -23,10 +24,10 @@
     <div><p class="eyebrow"><span class="signal"></span> Software portfolio</p>
     <h1 id="hero-title" tabindex="-1">Farhan<br><em>Sadat.</em></h1>
     <p class="lede">I build web applications that make everyday tasks easier.</p>
-    <div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="https://github.com/farhansadat">GitHub</a></div></div>
+    <div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="https://github.com/farhansadat">GitHub</a><a class="sound-jump" href="#sound">Visit the listening room</a></div></div>
     <figure class="specimen">
-      <div class="stage" aria-hidden="true"><div class="orbital-ring"></div><div class="medallion"><i></i><i></i><i></i><i></i><div class="face"><img src="./assets/afghan-emblem.svg" width="480" height="480" alt=""></div></div></div>
-      <figcaption><span>Afghanistan <small>Historic tricolor emblem</small></span><button id="emblem-motion" type="button" class="secondary motion" hidden>Pause motion</button></figcaption>
+      <div class="stage" aria-hidden="true"><div class="orbital-ring"></div><div class="medallion"><i></i><i></i><i></i><i></i><div class="face"><div class="code-chip"><svg viewBox="0 0 160 160" aria-hidden="true"><rect x="17" y="17" width="126" height="126" rx="25"/><path class="traces" d="M37 17V5m21 12V5m44 12V5m21 12V5M37 155v-12m21 12v-12m44 12v-12m21 12v-12M17 37H5m12 21H5m12 44H5m12 21H5m150-86h-12m12 21h-12m12 44h-12m12 21h-12"/><path class="glyph" d="m59 61-19 19 19 19m42-38 19 19-19 19m-13-52L72 113"/><circle cx="128" cy="33" r="3"/></svg></div></div></div></div>
+      <figcaption><span>Code in motion <small>A 3D circuit-inspired mark</small></span><button id="signature-motion" type="button" class="secondary motion" hidden>Pause motion</button></figcaption>
     </figure>
   </section>
   <section class="manifest">
@@ -45,7 +46,26 @@
   <p id="count" class="project-count" role="status"></p><div id="grid" class="grid"></div>
 </section>
 <section class="wrap detail" id="detail" hidden></section>
+<section class="listening" id="sound" aria-labelledby="sound-title" hidden><div class="wrap listening-inner">
+<div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Sound on, if you want</p><h2 id="sound-title" tabindex="-1">The listening room.</h2><p class="muted">Pick an instrumental or play a track from your device. Every new track you play adds a sleeve to your crate.</p></div>
+<div class="turntable" id="turntable">
+  <div class="deck">
+    <div class="record-bay" aria-hidden="true"><div class="platter"><div class="disc"><div class="record-label">FS<small>STEREO</small></div></div></div><div class="tonearm"></div></div>
+    <div class="crate"><div class="crate-head"><strong>Record crate</strong><span id="crate-count">0 played</span></div>
+      <p class="crate-empty" id="crate-empty">Your first sleeve goes here.</p><ol id="album-stack" class="album-stack" aria-label="Played records"></ol>
+    </div>
+  </div>
+  <div class="console">
+    <div class="now"><div><p class="eyebrow">On the turntable</p><p id="track-title">Select a track</p><p id="track-style" class="muted"></p></div><button id="record-play" class="primary" type="button">Play</button></div>
+    <div class="scrub"><span id="elapsed" aria-hidden="true">0:00</span><input id="seek" type="range" min="0" max="0" step="any" value="0" aria-label="Track position" disabled><span id="duration" aria-hidden="true">0:00</span></div>
+    <div class="deck-controls"><label>Choose a track<select id="track-select"></select></label><div class="transport"><button type="button" class="secondary" id="track-prev" aria-label="Previous track">Prev</button><button type="button" class="secondary" id="track-next" aria-label="Next track">Next</button></div></div>
+    <div class="deck-controls deck-extras"><label class="volume">Volume<input type="range" min="0" max="1" step=".05" value=".45" id="record-volume"></label><label class="local-tracks"><span>Add your own audio</span><input id="local-tracks" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac" multiple aria-describedby="local-note"></label></div>
+    <p id="local-note" class="muted">Files stay on your device. Nothing is uploaded.</p><p id="record-status" role="status" class="muted"></p>
+    <audio id="record-audio" preload="none"></audio>
+  </div>
+</div></div></section>
+<button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
 <noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="https://github.com/farhansadat">GitHub</a></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span aria-hidden="true">FS</span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a></div></div></footer>
 </body></html>
