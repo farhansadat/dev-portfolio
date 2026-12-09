@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title">
+<title id="title">Luna connects transactions, accounts and savings goals in one dashboard</title>
+<rect width="640" height="320" rx="18" fill="#141826"/>
+<circle cx="87" cy="90" r="44" fill="#c5c6fd"/><circle cx="108" cy="74" r="41" fill="#141826"/>
+<text x="151" y="106" fill="#f3f2ff" font-family="system-ui,sans-serif" font-size="61" font-weight="680" letter-spacing="-3">Luna</text>
+<text x="46" y="169" fill="#bac0dc" font-family="system-ui,sans-serif" font-size="20">Personal finance dashboard</text>
+<path d="M75 251h490" stroke="#424862" stroke-width="2"/>
+<g fill="#292e49" stroke="#52597b"><rect x="45" y="226" width="172" height="53" rx="10"/><rect x="234" y="226" width="172" height="53" rx="10"/><rect x="423" y="226" width="172" height="53" rx="10"/></g>
+<g fill="#e1e3fd" font-family="system-ui,sans-serif" font-size="18" text-anchor="middle"><text x="131" y="259">Transactions</text><text x="320" y="259">Accounts</text><text x="509" y="259">Savings goals</text></g>
+</svg>
