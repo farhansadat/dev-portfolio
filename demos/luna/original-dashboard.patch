@@ -1,0 +1,670 @@
+diff --git a/index.html b/index.html
+index 5cb9710..31d89c2 100644
+--- a/index.html
++++ b/index.html
+@@ -4,8 +4,9 @@
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/luna.svg" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Luna - Your Personal Finance Assistant</title>
+-    <meta name="description" content="Luna is your AI-powered personal finance assistant, helping you manage money smarter and achieve your financial goals." />
++    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
++    <title>Luna | Original Dashboard Demo</title>
++    <meta name="description" content="Explore the original Luna dashboard using fictional data and no account." />
+     <meta name="theme-color" content="#6366f1" />
+   </head>
+   <body>
+diff --git a/src/App.tsx b/src/App.tsx
+index 3bb485e..3e897b7 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,18 +1,24 @@
+-import { BrowserRouter as Router } from 'react-router-dom';
++import { HashRouter } from 'react-router-dom';
+ import { AuthProvider } from './contexts/AuthContext';
+ import { Toaster } from 'react-hot-toast';
+-import { ThemeProvider } from './contexts/ThemeContext';
+-import AppRoutes from './components/AppRoutes';
++import Dashboard from './pages/Dashboard';
++import { useAuthStore } from './store/authStore';
++import { useUserSettingsStore } from './store/userSettingsStore';
++import { seedTable } from './lib/supabase';
++import { demoGoals } from './store/goalsStore';
++import { demoExpenses } from './store/expenseStore';
++import { demoAccounts } from './store/accountStore';
++
++useAuthStore.getState().setDemoMode(true);
++useUserSettingsStore.getState().updateSettings({name:'Demo User',currency:'USD',totalBalance:250000,monthlyIncome:25000,monthlyBudget:15000});
++const date=new Date();
++seedTable('expenses',demoExpenses.map((row,i)=>{
++  const d=new Date(date.getFullYear(),date.getMonth()-(i<2?0:i<5?1:2),Math.min(25,4+i),12);
++  return {...row,user_id:'demo-user',date:d.toISOString(),created_at:d.toISOString()};
++}));
++seedTable('goals', demoGoals);
++seedTable('accounts', demoAccounts);
+ 
+ export default function App() {
+-  return (
+-    <ThemeProvider>
+-      <Router>
+-        <AuthProvider>
+-          <AppRoutes />
+-          <Toaster position="top-right" />
+-        </AuthProvider>
+-      </Router>
+-    </ThemeProvider>
+-  );
++  return <HashRouter><AuthProvider><main className="min-h-screen bg-gray-900"><Dashboard /></main><Toaster position="top-right" /></AuthProvider></HashRouter>;
+ }
+diff --git a/src/components/ExpenseFormModal.tsx b/src/components/ExpenseFormModal.tsx
+index 97625e8..c7ac770 100644
+--- a/src/components/ExpenseFormModal.tsx
++++ b/src/components/ExpenseFormModal.tsx
+@@ -110,13 +110,13 @@ export default function ExpenseFormModal({ isOpen, onClose, onSubmit }: ExpenseF
+       initial={{ opacity: 0 }}
+       animate={{ opacity: 1 }}
+       exit={{ opacity: 0 }}
+-      className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50"
++      className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-label="Add New Transaction"
+     >
+       <motion.div
+         initial={{ scale: 0.95 }}
+         animate={{ scale: 1 }}
+         exit={{ scale: 0.95 }}
+-        className="bg-dark-800 rounded-xl p-6 w-full max-w-lg relative"
++        className="bg-dark-800 rounded-xl p-6 w-full max-w-lg relative max-h-[90vh] overflow-auto"
+       >
+         <button
+           onClick={onClose}
+@@ -263,11 +263,11 @@ export default function ExpenseFormModal({ isOpen, onClose, onSubmit }: ExpenseF
+           {formData.type === 'expense' && (
+             <div>
+               <label className="block text-sm font-medium text-gray-200 mb-1">
+-                Upload Bill (optional)
++                Bill upload unavailable in demo
+               </label>
+               <div className="relative">
+                 <input
+-                  type="file"
++                  type="file" disabled
+                   onChange={handleFileChange}
+                   className="hidden"
+                   id="bill-upload"
+diff --git a/src/contexts/AuthContext.tsx b/src/contexts/AuthContext.tsx
+index 1902360..6ec8bc1 100644
+--- a/src/contexts/AuthContext.tsx
++++ b/src/contexts/AuthContext.tsx
+@@ -1,265 +1,17 @@
+-import { createContext, useContext, useEffect, useState } from 'react';
+-import type { User } from '@supabase/supabase-js';
+-import { supabase } from '../lib/supabase';
+-import { useUserSettingsStore } from '../store/userSettingsStore';
+-import { useAuthStore } from '../store/authStore';
++import type { ReactNode } from 'react';
++import { demoUser } from '../lib/supabase';
+ 
+-interface AuthContextType {
+-  user: User | null;
+-  signIn: (email: string, password: string) => Promise<void>;
+-  signUp: (email: string, password: string, name: string) => Promise<void>;
+-  signOut: () => Promise<void>;
+-  isOnboardingCompleted: boolean;
+-  checkOnboardingStatus: () => Promise<boolean>;
+-  userProfile: any | null;
+-  isLoading: boolean;
+-  isDemo: boolean;
++export function AuthProvider({ children }: { children: ReactNode }) {
++  return <>{children}</>;
+ }
+ 
+-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+-
+-const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+-
+-export function AuthProvider({ children }: { children: React.ReactNode }) {
+-  const [user, setUser] = useState<User | null>(null);
+-  const [loading, setLoading] = useState(true);
+-  const [isOnboardingCompleted, setIsOnboardingCompleted] = useState(false);
+-  const [userProfile, setUserProfile] = useState<any>(null);
+-  const { updateSettings } = useUserSettingsStore();
+-  const { isDemo, setDemoMode } = useAuthStore();
+-
+-  const setupDemoUser = () => {
+-    const demoUser = {
+-      id: 'demo-user',
+-      email: 'demo@finwise.com',
+-      user_metadata: { name: 'Demo User' }
+-    } as User;
+-
+-    setUser(demoUser);
+-    setIsOnboardingCompleted(true);
+-    setUserProfile({
+-      id: demoUser.id,
+-      name: 'Demo User',
+-      onboarding_completed: true,
+-      currency: 'USD',
+-      monthly_income: 5000,
+-      monthly_budget: 3500,
+-      total_balance: 27000,
+-    });
+-
+-    updateSettings({
+-      name: 'Demo User',
+-      currency: 'USD',
+-      monthlyIncome: 5000,
+-      monthlyBudget: 3500,
+-      totalBalance: 27000,
+-      onboardingCompleted: true
+-    });
+-  };
+-
+-  const fetchProfile = async (userId: string, retryCount = 0) => {
+-    if (isDemo) return;
+-
+-    try {
+-      const { data: profile, error } = await supabase
+-        .from('profiles')
+-        .select('*')
+-        .eq('id', userId)
+-        .single();
+-
+-      if (error) {
+-        if (error.code === 'PGRST116') {
+-          // Profile not found - this is expected for new users
+-          setIsOnboardingCompleted(false);
+-          return;
+-        }
+-        throw error;
+-      }
+-
+-      if (profile) {
+-        setIsOnboardingCompleted(profile.onboarding_completed || false);
+-        setUserProfile(profile);
+-        updateSettings({
+-          name: profile.name,
+-          currency: profile.currency || 'USD',
+-          monthlyIncome: profile.monthly_income || 0,
+-          monthlyBudget: profile.monthly_budget || 0,
+-          totalBalance: profile.total_balance || 0,
+-          onboardingCompleted: profile.onboarding_completed || false
+-        });
+-
+-        // Only redirect to onboarding if we're not already there and not in the login process
+-        if (!profile.onboarding_completed && 
+-            !location.pathname.includes('onboarding') && 
+-            !location.pathname.includes('login') &&
+-            !location.pathname.includes('register')) {
+-          window.location.href = '/app/onboarding';
+-        }
+-      }
+-    } catch (error: any) {
+-      console.error('Profile fetch error:', error);
+-      if (retryCount < 3) {
+-        // Exponential backoff for retries
+-        const delay = Math.pow(2, retryCount) * 1000;
+-        setTimeout(() => fetchProfile(userId, retryCount + 1), delay);
+-      } else {
+-        // After 3 retries, just log the error
+-        console.error('Failed to fetch profile after 3 retries:', error);
+-      }
+-    }
+-  };
+-
+-  const checkOnboardingStatus = async () => {
+-    if (isDemo) return true;
+-
+-    try {
+-      const { data: { session } } = await supabase.auth.getSession();
+-      if (!session?.user) return false;
+-
+-      await fetchProfile(session.user.id);
+-      return !!session.user.user_metadata.onboarding_completed;
+-    } catch (error) {
+-      console.error('Error checking onboarding status:', error);
+-      return false;
+-    }
+-  };
+-
+-  useEffect(() => {
+-    const initializeAuth = async () => {
+-      try {
+-        const { data: { session } } = await supabase.auth.getSession();
+-        if (session?.user) {
+-          setUser(session.user);
+-          await checkOnboardingStatus();
+-        }
+-      } catch (error) {
+-        console.error('Error checking auth session:', error);
+-      } finally {
+-        setLoading(false);
+-      }
+-    };
+-
+-    initializeAuth();
+-
+-    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
+-      if (session?.user) {
+-        setUser(session.user);
+-        await checkOnboardingStatus();
+-      } else {
+-        setUser(null);
+-        setIsOnboardingCompleted(false);
+-        setUserProfile(null);
+-      }
+-    });
+-
+-    return () => {
+-      subscription.unsubscribe();
+-    };
+-  }, []);
+-
+-  const signIn = async (email: string, password: string) => {
+-    // Check for demo account
+-    if (email === 'demo@finwise.com' && password === 'demo123') {
+-      setDemoMode(true);
+-      setupDemoUser();
+-      return;
+-    }
+-    
+-    setDemoMode(false);
+-    const { data, error } = await supabase.auth.signInWithPassword({
+-      email,
+-      password,
+-    });
+-
+-    if (error) throw error;
+-    if (data?.user) {
+-      setUser(data.user);
+-      await checkOnboardingStatus();
+-    }
+-  };
+-
+-  const signUp = async (email: string, password: string, name: string) => {
+-    setDemoMode(false);
+-    const { data, error: signUpError } = await supabase.auth.signUp({
+-      email,
+-      password,
+-      options: {
+-        data: {
+-          name: name
+-        }
+-      }
+-    });
+-
+-    if (signUpError) throw signUpError;
+-
+-    if (data.user) {
+-      // Create profile immediately after signup
+-      const { error: profileError } = await supabase
+-        .from('profiles')
+-        .insert([{
+-          id: data.user.id,
+-          name: name,
+-          onboarding_completed: false,
+-          created_at: new Date().toISOString(),
+-          updated_at: new Date().toISOString()
+-        }]);
+-
+-      if (profileError) {
+-        console.error('Error creating profile:', profileError);
+-        // If profile creation fails, try to delete the user
+-        await supabase.auth.admin.deleteUser(data.user.id);
+-        throw new Error('Failed to create user profile');
+-      }
+-
+-      setUser(data.user);
+-      setIsOnboardingCompleted(false);
+-    }
+-  };
+-
+-  const signOut = async () => {
+-    if (isDemo) {
+-      setDemoMode(false);
+-      setUser(null);
+-      setIsOnboardingCompleted(false);
+-      setUserProfile(null);
+-      return;
+-    }
+-
+-    try {
+-      const { error } = await supabase.auth.signOut();
+-      if (error) throw error;
+-      setUser(null);
+-      setIsOnboardingCompleted(false);
+-      setUserProfile(null);
+-    } catch (error) {
+-      console.error('Error signing out:', error);
+-      throw error;
+-    }
+-  };
+-
+-  const value = {
+-    user,
+-    signIn,
+-    signUp,
+-    signOut,
+-    isOnboardingCompleted,
+-    checkOnboardingStatus,
+-    userProfile,
+-    isLoading: loading,
+-    isDemo
++export function useAuth() {
++  return {
++    user: demoUser, isDemo: true, isLoading: false, isOnboardingCompleted: true,
++    userProfile: null,
++    checkOnboardingStatus: async () => true,
++    signOut: async () => undefined,
++    signIn: async () => { throw new Error('This public demo does not sign in.'); },
++    signUp: async () => { throw new Error('This public demo does not create accounts.'); },
+   };
+-
+-  return (
+-    <AuthContext.Provider value={value}>
+-      {!loading && children}
+-    </AuthContext.Provider>
+-  );
+ }
+-
+-export function useAuth() {
+-  const context = useContext(AuthContext);
+-  if (context === undefined) {
+-    throw new Error('useAuth must be used within an AuthProvider');
+-  }
+-  return context;
+-} 
+\ No newline at end of file
+diff --git a/src/lib/supabase.ts b/src/lib/supabase.ts
+index e3e95b5..ba3e9ee 100644
+--- a/src/lib/supabase.ts
++++ b/src/lib/supabase.ts
+@@ -1,28 +1,67 @@
+-import { createClient } from '@supabase/supabase-js';
+-
+-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+-
+-if (!supabaseUrl || !supabaseAnonKey) {
+-  throw new Error('Missing Supabase environment variables');
++// Standalone demo adapter: no Supabase client, network requests or credentials.
++type Row = Record<string, any>;
++const key = 'luna-original-sample-data-v2';
++export const demoUser = { id: 'demo-user', user_metadata: { name: 'Demo User' } };
++let tables: Record<string, Row[]> = {};
++try { tables = JSON.parse(localStorage.getItem(key) || '{}'); } catch { /* Start with sample data. */ }
++const defaults = new Map<string, Row[]>();
++function table(name: string) { return tables[name] ?? defaults.get(name) ?? []; }
++export function seedTable(name: string, rows: Row[]) { defaults.set(name, rows); }
++export function resetDemo() {
++  try {
++    localStorage.removeItem(key);
++    for(const name of ['auth-store','luna-expenses','luna-goals','luna-user-settings','luna-accounts','luna-subscriptions']){
++      localStorage.removeItem(name);
++    }
++  } catch { /* Reload still clears in-memory edits. */ }
+ }
+-
+-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
++function persist(name: string, rows: Row[]) {
++  tables = {...tables,[name]:rows};
++  try { localStorage.setItem(key,JSON.stringify(tables)); } catch { /* Session-only data. */ }
++}
++function query(name: string) {
++  let matches: ((r:Row)=>boolean)[] = [], op = 'read', data: any, first = false;
++  let sort: [string,boolean] | undefined;
++  let limit = Infinity;
++  const q = {
++    select: (..._cols: any[]) => q,
++    eq: (field:string, value:any) => { matches.push(r=>r[field]===value);return q; },
++    gte: (field:string,value:any) => { matches.push(r=>r[field]>=value);return q; },
++    lte: (field:string,value:any) => { matches.push(r=>r[field]<=value);return q; },
++    order: (field:string,options?:{ascending?:boolean})=>{sort=[field,options?.ascending!==false];return q;},
++    limit: (n:number)=>{limit=n;return q;},
++    single: ()=>{first=true;return q;},
++    maybeSingle: ()=>{first=true;return q;},
++    insert: (rows:Row|Row[])=>{op='insert';data=rows;return q;},
++    update: (row:Row)=>{op='update';data=row;return q;},
++    delete: ()=>{op='delete';return q;},
++    then(resolve:(value:any)=>unknown){
++      let all=table(name);const accept=(row:Row)=>matches.every(fn=>fn(row));
++      let result: Row[];
++      if(op==='insert'){
++        result=(Array.isArray(data)?data:[data]).map(row=>({id:crypto.randomUUID(),user_id:demoUser.id,created_at:new Date().toISOString(),...row}));
++        persist(name,[...all,...result]);
++      }else if(op==='update'){
++        result=all.filter(accept).map(row=>({...row,...data}));
++        persist(name,all.map(row=>accept(row)?{...row,...data}:row));
++      }else if(op==='delete'){
++        result=all.filter(accept);persist(name,all.filter(row=>!accept(row)));
++      }else{result=all.filter(accept);}
++      if(sort){
++        const [field,asc]=sort;
++        result.sort((a,b)=>(a[field]===b[field]?0:a[field]>b[field]?1:-1)*(asc?1:-1));
++      }
++      result=result.slice(0,limit);
++      return resolve({data:first?result[0]??null:result,error:null});
++    }
++  };
++  return q;
++}
++export const supabase = {
++  from: query,
+   auth: {
+-    autoRefreshToken: true,
+-    persistSession: true,
+-    storage: window.localStorage,
+-    storageKey: 'finwise_auth',
+-    detectSessionInUrl: true
+-  },
+-  headers: {
+-    'Content-Type': 'application/json',
+-    'Accept': 'application/json',
+-  },
+-  global: {
+-    headers: {
+-      'Content-Type': 'application/json',
+-      'Accept': 'application/json',
+-    },
++    getUser: async()=>({data:{user:demoUser},error:null}),
++    getSession: async()=>({data:{session:{user:demoUser}},error:null})
+   },
+-}); 
+\ No newline at end of file
++  storage:{from:()=>({upload:async()=>({error:new Error('Uploads are disabled in this demo.')}),getPublicUrl:()=>({data:{publicUrl:''}})})}
++};
+diff --git a/src/pages/Dashboard.tsx b/src/pages/Dashboard.tsx
+index bcaa9a7..4d85ec3 100644
+--- a/src/pages/Dashboard.tsx
++++ b/src/pages/Dashboard.tsx
+@@ -14,7 +14,7 @@ import { useGoalsStore } from '../store/goalsStore';
+ import { categories } from '../data/categories';
+ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+ import { formatCurrency } from '../lib/currency';
+-import { supabase } from '../lib/supabase';
++import { supabase, resetDemo } from '../lib/supabase';
+ import { 
+   faPlus,
+   faRobot,
+@@ -136,7 +136,7 @@ export default function Dashboard() {
+ 
+   // Use demo data if in demo mode
+   const displayAccounts = isDemo ? accounts : dbAccounts;
+-  const displayExpenses = isDemo ? expenses : dbExpenses;
++  const displayExpenses = dbExpenses;
+   const displayGoals = isDemo ? goals : useGoalsStore(state => state.goals);
+   const displayInvestments = isDemo ? investments : useInvestmentStore(state => state.investments);
+   const displayPayments = isDemo ? scheduledPayments : dbPayments;
+@@ -207,13 +207,13 @@ export default function Dashboard() {
+       name: 'AI Assistant',
+       icon: faRobot,
+       color: 'from-violet-600 to-purple-600',
+-      onClick: () => setShowAIAssistant(true)
++      onClick: () => toast('AI is disabled in this public sample-data demo.')
+     },
+     {
+       name: 'Scan Receipt',
+       icon: faFileInvoiceDollar,
+       color: 'from-blue-600 to-cyan-600',
+-      onClick: () => setShowReceiptScanner(true)
++      onClick: () => toast('Receipt uploads are disabled in this public demo.')
+     },
+     {
+       name: 'Analytics',
+@@ -225,7 +225,7 @@ export default function Dashboard() {
+       name: 'Insights',
+       icon: faLightbulb,
+       color: 'from-amber-600 to-orange-600',
+-      onClick: () => setShowAIInsights(true)
++      onClick: () => toast('AI insights are disabled in this public sample-data demo.')
+     },
+     {
+       name: 'Subscriptions',
+@@ -348,18 +348,18 @@ export default function Dashboard() {
+       <nav className="border-b border-dark-700/50 p-4 backdrop-blur-md bg-transparent">
+         <div className="flex justify-between items-center">
+           <div className="flex items-center space-x-4">
+-            <img src="/luna-charecter-2.png" alt="Luna" className="h-12 w-12 object-contain" />
++            <img src={import.meta.env.BASE_URL + 'luna-charecter-2.png'} alt="Luna" className="h-12 w-12 object-contain" />
+             <h1 className="text-xl font-bold text-white">Luna</h1>
+           </div>
+           <div className="flex items-center space-x-4">
+             <button
+-              onClick={() => navigate('/settings')}
++              aria-label="Reset demo" title="Reset fictional demo data" onClick={() => { if (window.confirm('Reset all sample data on this browser?')) { resetDemo(); window.location.reload(); } }}
+               className="text-gray-400 hover:text-white transition-colors"
+             >
+               <FontAwesomeIcon icon={faCog} className="text-xl" />
+             </button>
+             <button
+-              onClick={signOut}
++              aria-label="About this demo" title="About this demo" onClick={() => toast("Fictional data only. AI and receipt uploads are disabled.")}
+               className="text-gray-400 hover:text-white transition-colors"
+             >
+               <FontAwesomeIcon icon={faSignOutAlt} className="text-xl" />
+@@ -381,7 +381,7 @@ export default function Dashboard() {
+               Welcome back, {name || 'there'}! 👋
+             </motion.h1>
+             <motion.p variants={textVariants} className="text-sm text-gray-400">
+-              Here's what's happening with your finances today.
++              Sample data only. No account is needed, and changes stay in this browser.
+             </motion.p>
+           </div>
+           <button
+@@ -627,7 +627,7 @@ export default function Dashboard() {
+ 
+       {isDemo && (
+         <div className="fixed bottom-4 right-4 bg-yellow-500 text-black px-4 py-2 rounded-lg shadow-lg">
+-          Demo Mode
++          Demo Mode · <a href={import.meta.env.BASE_URL + 'LICENSE.txt'} className="underline">License</a>
+         </div>
+       )}
+     </>
+diff --git a/src/store/accountStore.ts b/src/store/accountStore.ts
+index c1761cb..fe75549 100644
+--- a/src/store/accountStore.ts
++++ b/src/store/accountStore.ts
+@@ -45,7 +45,7 @@ interface AccountStore {
+ }
+ 
+ // Demo data
+-const demoAccounts: Account[] = [
++export const demoAccounts: Account[] = [
+   {
+     id: 'demo-checking',
+     user_id: 'demo-user',
+@@ -88,17 +88,6 @@ export const useAccountStore = create<AccountStore>()(
+       fetchAccounts: async () => {
+         try {
+           set({ loading: true, error: null });
+-          const isDemo = useAuthStore.getState().isDemo;
+-          
+-          if (isDemo) {
+-            set({ 
+-              accounts: demoAccounts,
+-              selectedAccount: get().selectedAccount || (demoAccounts.length > 0 ? demoAccounts[0] : null),
+-              loading: false 
+-            });
+-            return;
+-          }
+-
+           const { data: user } = await supabase.auth.getUser();
+           if (!user) throw new Error('No user found');
+ 
+diff --git a/src/store/expenseStore.ts b/src/store/expenseStore.ts
+index ea253ee..b3b4199 100644
+--- a/src/store/expenseStore.ts
++++ b/src/store/expenseStore.ts
+@@ -245,16 +245,6 @@ export const useExpenseStore = create<ExpenseStore>()(
+       fetchExpenses: async () => {
+         try {
+           set({ isLoading: true, error: null });
+-          const isDemo = useAuthStore.getState().isDemo;
+-          
+-          if (isDemo) {
+-            set({ 
+-              expenses: demoExpenses,
+-              isLoading: false 
+-            });
+-            return;
+-          }
+-
+           const { data: user } = await supabase.auth.getUser();
+           if (!user) throw new Error('No user found');
+ 
+diff --git a/src/store/goalsStore.ts b/src/store/goalsStore.ts
+index c58593b..09c8d5b 100644
+--- a/src/store/goalsStore.ts
++++ b/src/store/goalsStore.ts
+@@ -18,7 +18,7 @@ interface Goal {
+ }
+ 
+ // Demo data
+-const demoGoals = [
++export const demoGoals = [
+   {
+     id: 'demo-goal-1',
+     user_id: 'demo-user',
+@@ -87,17 +87,12 @@ export const useGoalsStore = create<GoalsStore>()(
+         const lastFetched = get().lastFetched;
+ 
+         // Return cached data if it's still fresh
+-        if (lastFetched && now - lastFetched < CACHE_DURATION) {
++        if (!isDemo && lastFetched && now - lastFetched < CACHE_DURATION) {
+           return;
+         }
+ 
+         try {
+           set({ isLoading: true, error: null });
+-          if (isDemo) {
+-            set({ goals: demoGoals, lastFetched: now });
+-            return;
+-          }
+-
+           const { data: { session } } = await supabase.auth.getSession();
+           if (!session?.user) {
+             throw new Error('No authenticated user');
+diff --git a/vite.config.ts b/vite.config.ts
+index dae91dc..8501719 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,18 +1,3 @@
+-import { defineConfig } from 'vite'
+-import react from '@vitejs/plugin-react'
+-
+-// https://vite.dev/config/
+-export default defineConfig({
+-  plugins: [react()],
+-  server: {
+-    port: 5173,
+-    port: 1765,
+-    port: 0000,
+-    port: 2899,
+-  },
+-  resolve: {
+-    alias: {
+-      '@': '/src',
+-    },
+-  },
+-})
++import { defineConfig } from 'vite';
++import react from '@vitejs/plugin-react';
++export default defineConfig({ plugins:[react()], base:'./' });

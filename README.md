@@ -8,7 +8,7 @@ A browsable index of my software projects. Each entry explains what the project 
 | :--- | :--- | :--- | :--- |
 | **Luna** | Tracks accounts, transactions, spending, and savings goals in one personal finance dashboard. | React, TypeScript, Tailwind CSS, Supabase | [Source](https://github.com/farhansadat/Luna-Expense-Tracker) · [Try Luna](https://luna-try-demo.gentleoats16.chatgpt.site/) |
 
-The Luna demo uses fictional transactions, accounts, and goals. It needs no sign-in, and edits stay in the browser. The demo is also bundled at `web/luna/` and can run locally at [localhost:8000/luna/](http://localhost:8000/luna/). The original Luna application is maintained separately.
+The live Luna demo uses the original dashboard UI with fictional data, no sign-in, and browser-local edits. AI and receipt uploads are disabled in this public demo. See the [rebuild instructions](demos/luna/README.md). The original Luna application is maintained separately.
 
 The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Theme preference is stored in the browser.
 
@@ -31,14 +31,14 @@ npm run build
 npm test
 ```
 
-The build produces `dist/`. Tests check JavaScript syntax, local build assets, the project catalog, and Luna’s ledger and savings calculations. GitHub Actions runs the same checks on pushes and pull requests.
+The build produces `dist/`. Tests check JavaScript syntax, local build assets, and the project catalog. GitHub Actions runs the same checks on pushes and pull requests.
 
 | Path | Purpose |
 | :--- | :--- |
 | `web/index.html` and `web/style.css` | Page structure, styling, and responsive layout |
 | `web/projects.js` | Project catalog, status, visuals, repository and demo links |
 | `web/app.js` | Gallery search, filters, project detail views, and theme |
-| `web/luna/` | Standalone, sample-data Luna demo |
+| `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |
 
