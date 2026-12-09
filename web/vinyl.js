@@ -41,11 +41,13 @@
     $('duration').textContent = stamp(duration);
     seek.setAttribute('aria-valuetext', stamp(duration ? audio.currentTime : 0) + ' of ' + stamp(duration));
   }
-  let sounding = false;
+  let sounding = false, lidRaised = false;
   function reflectPlay() {
     deck.classList.toggle('record-playing', sounding);
-    play.textContent = sounding ? 'Pause' : 'Play';
-    mini.hidden = !sounding || onScreen;
+    deck.classList.toggle('record-open', lidRaised);
+    const canPause = loaded === selected && !audio.paused && !audio.ended;
+    play.textContent = canPause ? 'Pause' : 'Play';
+    mini.hidden = !canPause || onScreen;
   }
   function markPlayed(track) {
     if (heard.has(track.id)) return;
@@ -87,7 +89,7 @@
     if (selected !== track) {
       playRequest++;
       audio.pause();
-      sounding = false;
+      sounding = lidRaised = false;
       reflectPlay();
       selected = track;
       updateTrack();
@@ -110,11 +112,13 @@
         audio.src = url;
         loaded = selected;
       }
-      await audio.play();
+      const playback = audio.play();
+      reflectPlay();
+      await playback;
     } catch (error) {
       if (token !== playRequest || error?.name === 'AbortError') return;
       status.textContent = selected.stream ? 'This recording could not play here. Open the source recording or try another result.' : 'This audio could not play. Try a different file or track.';
-      sounding = false;
+      sounding = lidRaised = false;
       reflectPlay();
     }
   }
@@ -142,13 +146,15 @@
   seek.addEventListener('input',()=>{ if (loaded===selected && Number.isFinite(audio.duration)) audio.currentTime=Math.min(Number(seek.value),audio.duration);});
   audio.addEventListener('playing',()=>{
     if (loaded !== selected) return;
-    sounding = true;
+    sounding = lidRaised = true;
     status.textContent = 'Now playing ' + loaded.title + '.';
     markPlayed(loaded);
     reflectPlay();
   });
   for (const event of ['pause','ended','waiting','error']) audio.addEventListener(event,()=>{
-    sounding = false;reflectPlay();
+    sounding = false;
+    if (event !== 'waiting') lidRaised = false;
+    reflectPlay();
     if (event === 'ended' && loaded === selected) status.textContent = loaded.title + (queue.length ? ' finished. Press Next for the queue.' : ' finished. Choose another record.');
     if (event === 'error' && loaded === selected && loaded.stream) status.textContent = 'This recording could not play here. Open the source recording or try another result.';
   });

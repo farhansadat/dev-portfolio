@@ -100,3 +100,27 @@ input[type=range]{accent-color:var(--accent);min-height:29px;padding:0;cursor:po
 @media(max-width:840px){.listening-inner{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "search" "deck";gap:1.15rem}.turntable{position:static}.music-results{max-height:335px;overflow:auto;overscroll-behavior:contain}.listening h1 br{display:none}.listening h1 br::after{content:" "}}
 
 .view-deck{margin:.5rem 0 .1rem;min-height:38px}
+
+/* Classic hi-fi: a walnut plinth, brushed trim, and a smoked acrylic lid. */
+.record-bay{padding:clamp(.65rem,2.1vw,1.15rem);background:radial-gradient(ellipse at 50% 44%,#2d473c,#121f1c 78%)}
+.plinth{width:min(100%,272px);aspect-ratio:1.28;position:relative;isolation:isolate;perspective:700px;border-radius:6px;border:1px solid #342116;background:linear-gradient(180deg,#ffffff22,transparent 25%,#170b06a6),repeating-linear-gradient(3deg,#8b5734 0 2px,#7b4d30 2px 4px,#724429 4px 5px,#9a643e 5px 7px);box-shadow:0 6px 0 #322116,0 12px 19px #030a07c4,inset 0 0 0 1px #e6ab775c}
+.deck-mat{position:absolute;inset:5% 5% 15%;border-radius:3px;border:1px solid #6f6b61;background:linear-gradient(130deg,#303232,#1d2020 78%);box-shadow:inset 0 0 8px #1117}
+.plinth .platter{position:absolute;left:8%;top:7%;width:57%;padding:2.6%;background:repeating-radial-gradient(circle,#aaa9a1 0 1px,#656962 2px 3px);border:1px solid #cbc7b0;box-shadow:1px 5px 9px #0e1010b8}
+.plinth .disc{background:radial-gradient(circle,#111313 35%,transparent 36%),conic-gradient(from 25deg,#161716,#3d413b,#151716,#33372f,#141615,#4c5146,#161716)}
+.plinth .record-label{font-size:clamp(.54rem,1.4vw,.95rem);border:1px solid #17291a99}
+.plinth .tonearm{height:63%;width:2.3%;right:21%;top:19%;background:linear-gradient(90deg,#686a65,#d1ccbb 70%,#8d8a82);border:0;transform:rotate(-7deg);box-shadow:1px 2px 4px #0b0c0b}
+.plinth .tonearm::before{width:clamp(7px,1.25vw,13px);height:auto;aspect-ratio:1;background:radial-gradient(circle,#c9c4b8 18%,#797c74 22%,#c2bbab 65%,#565951 68%);border:1px solid #ded5c0}
+.plinth .tonearm::after{width:160%;height:13%;background:#c2b9a2;border:1px solid #64665c}
+.record-open .plinth .tonearm{transform:rotate(38deg);transition-delay:.12s}
+.deck-dial{position:absolute;width:9%;aspect-ratio:1;right:9%;bottom:8%;border-radius:50%;border:1px solid #919084;background:conic-gradient(from 45deg,#a4a295,#5b5e56,#b0ab9b,#67685e,#a4a295);box-shadow:1px 2px 3px #0d1110}
+.deck-badge{position:absolute;bottom:2.5%;left:5%;right:5%;display:flex;align-items:center;gap:4%;color:#fbebcb;font:600 clamp(.40rem,1vw,.64rem)/1 var(--mono);letter-spacing:.13em;text-shadow:0 1px 2px #1c110b}
+.deck-badge i{width:.32rem;aspect-ratio:1;border-radius:50%;background:#a44834;margin-left:auto;border:1px solid #3b271f}
+.record-open .deck-badge i{background:#ff8266;box-shadow:0 0 6px #ff755d8c}
+.lid-hinges{position:absolute;inset:4% 12% auto;height:5%;z-index:2;pointer-events:none}
+.lid-hinges::before,.lid-hinges::after{content:"";position:absolute;width:15%;height:100%;border-radius:2px;background:linear-gradient(180deg,#9a998b,#50534b);border:1px solid #30312b}
+.lid-hinges::before{left:0}.lid-hinges::after{right:0}
+.dust-cover{position:absolute;inset:5% 4% 14%;border-radius:5px;border:1px solid #d5dac780;transform-origin:50% 0;transform:rotateX(0deg);transition:transform .62s cubic-bezier(.2,.72,.24,1),background-color .45s,box-shadow .45s;background:linear-gradient(136deg,#d7e7d328 0 16%,transparent 41%,#c4ddcb19 62%,transparent 79%),linear-gradient(0deg,#101614a0,#a6bad32c),#202d2f3d;box-shadow:inset 0 1px 0 #f6f7e549,inset 0 -7px 0 #c7d7c218,0 5px 9px #1117178c;z-index:3;pointer-events:none}
+.dust-cover i:first-child{position:absolute;inset:6%;border-top:1px solid #e8eee93d;border-left:1px solid #e1eee331;border-radius:3px}
+.dust-cover i:last-child{position:absolute;bottom:-2px;left:43%;width:14%;height:4%;background:#c2cbb291;border-radius:0 0 4px 4px;border:1px solid #d6dac460}
+.record-open .dust-cover{transform:rotateX(85deg);background-color:#40564658;box-shadow:inset 0 1px 0 #f6f7e555,0 2px 6px #10151180}
+@media(prefers-reduced-motion:reduce){.dust-cover,.record-open .plinth .tonearm{transition:none}}

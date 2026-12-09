@@ -8,8 +8,8 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=8"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=8"></script><script defer src="./signature.js?v=8"></script>
-<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=8"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=8"></script>
+<link rel="stylesheet" href="./style.css?v=9"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=8"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=8"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -62,7 +62,13 @@
 </div>
 <div class="turntable" id="turntable" role="region" aria-label="Turntable" tabindex="-1">
   <div class="deck">
-    <div class="record-bay" aria-hidden="true"><div class="platter"><div class="disc"><div class="record-label">FS<small>STEREO</small></div></div></div><div class="tonearm"></div></div>
+    <div class="record-bay" aria-hidden="true">
+      <div class="plinth">
+        <div class="deck-mat"><div class="platter"><div class="disc"><div class="record-label">FS<small>STEREO</small></div></div></div><div class="tonearm"></div><i class="deck-dial"></i></div>
+        <div class="deck-badge"><span>FS STEREO</span><i></i><span>HI-FI</span></div>
+        <div class="lid-hinges"></div><div class="dust-cover"><i></i><i></i></div>
+      </div>
+    </div>
     <div class="crate"><div class="crate-head"><strong>Record crate</strong><span id="crate-count">0 played</span></div>
       <p class="crate-empty" id="crate-empty">Your first sleeve goes here.</p><ol id="album-stack" class="album-stack" aria-label="Played records"></ol>
     </div>

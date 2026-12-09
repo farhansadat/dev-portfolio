@@ -13,7 +13,7 @@ The live Luna demo uses the original dashboard UI with fictional data, no sign-i
 
 The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Music search calls the public Openverse API from the browser; selected audio streams directly from its provider. Theme preference is stored in the browser.
 
-The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
+The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has a walnut-style turntable with a hinged dust cover that opens during playback, Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
 ## Run locally
 

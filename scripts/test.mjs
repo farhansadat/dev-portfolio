@@ -47,3 +47,6 @@ assert.equal(normalize(track)?.licenseName,'CC BY-SA 3.0');
 assert.equal(normalize(track)?.duration,255);
 for(const patch of [{category:'podcast'},{mature:true},{url:'http://jamendo.com/file'},{url:'https://jamendo.com.evil.invalid/file'},{license:'by-nc'},{creator:''},{license_url:'https://creativecommons.org/licenses/by/3.0/'}]) assert.equal(normalize({...track,...patch}),null);
 console.log('Open catalog source and license rules passed.');
+
+assert.match(html, /class="dust-cover"/);
+assert.match(await readFile(new URL('style.css',root),'utf8'), /\.record-open \.dust-cover/);
