@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'orbit.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }

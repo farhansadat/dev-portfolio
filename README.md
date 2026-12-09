@@ -12,6 +12,8 @@ The live Luna demo uses the original dashboard UI with fictional data, no sign-i
 
 The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Theme preference is stored in the browser.
 
+The home page includes a procedural 3D orbit drawn on Canvas. It has a pause control, respects reduced-motion preferences and pauses when it leaves the viewport. The project gallery and Luna demo work independently of the hero animation.
+
 ## Run locally
 
 ```bash
@@ -38,6 +40,7 @@ The build produces `dist/`. Tests check JavaScript syntax, local build assets, a
 | `web/index.html` and `web/style.css` | Page structure, styling, and responsive layout |
 | `web/projects.js` | Project catalog, status, visuals, repository and demo links |
 | `web/app.js` | Gallery search, filters, project detail views, and theme |
+| `web/orbit.js` | Procedural 3D hero renderer and motion preferences |
 | `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |
