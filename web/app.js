@@ -75,7 +75,7 @@ function route() {
     }
     if (project.repository || project.demo) {
       const links = node('ul', '', 'project-links');
-      for (const [label, url] of [['Source repository',project.repository],['Live demo',project.demo]]) {
+      for (const [label, url] of [['Source repository',project.repository],[project.demoLabel || 'Live demo',project.demo]]) {
         if (!url) continue;
         const item = node('li'); item.append(link(label, url)); links.append(item);
       }

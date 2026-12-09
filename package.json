@@ -1,1 +1,10 @@
-{"name":"farhan-portfolio","version":"0.1.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node --check web/app.js && node scripts/test.mjs"}}
+{
+  "name": "farhan-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --check web/app.js && node scripts/test.mjs && node --check web/luna/luna.mjs && node --test scripts/luna.test.mjs"
+  }
+}

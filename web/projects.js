@@ -12,6 +12,7 @@ globalThis.PORTFOLIO = {
     image: './assets/luna-overview.svg',
     imageAlt: 'Luna project illustration highlighting transactions, accounts, and savings goals',
     repository: 'https://github.com/farhansadat/Luna-Expense-Tracker',
-    demo: null
+    demo: 'https://luna-try-demo.gentleoats16.chatgpt.site/',
+    demoLabel: 'Try Luna'
   }]
 };
