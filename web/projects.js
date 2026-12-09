@@ -1,0 +1,73 @@
+globalThis.PORTFOLIO = {
+  projects: [{
+    id: 'luna',
+    title: 'Luna',
+    category: 'Finance',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    status: 'Live demo',
+    summary: 'A personal finance dashboard that brings transactions, accounts, and savings goals together.',
+    description: 'Luna is a React and TypeScript application for tracking expenses and income across accounts, categorizing spending, and monitoring savings goals. Supabase supports authentication and persistence.',
+    highlights: ['Track transactions across multiple accounts', 'Explore spending by category and track savings goals', 'Use Supabase for authentication and data storage'],
+    image: 'https://raw.githubusercontent.com/farhansadat/Luna-Expense-Tracker/afb29a1a2c6af43d5e61285f99f4c88be6aef6fb/screenshots/Dashboard.png',
+    imageAlt: 'Original Luna dashboard screenshot showing accounts, charts, and savings goals',
+    repository: 'https://github.com/farhansadat/Luna-Expense-Tracker',
+    demo: 'https://luna-try-demo.gentleoats16.chatgpt.site/',
+    demoLabel: 'Try Luna',
+    embedDemo: true,
+    demoNote: 'The demo uses fictional data and does not require an account. Edits stay in your browser. AI and receipt uploads are not available in the demo.'
+  }, {
+    id: 'stormsight',
+    title: 'StormSight',
+    category: 'Weather',
+    tech: ['JavaScript', 'CSS', 'OpenWeatherMap', 'Netlify Functions'],
+    status: 'Live app',
+    summary: 'A weather dashboard for checking forecasts, air quality, and maps by city.',
+    description: 'StormSight lets you look up a city and explore local weather. A browser dashboard displays current conditions and forecasts, while Netlify Functions connect to the weather service.',
+    highlights: ['Look up weather by city', 'Explore conditions on an interactive map', 'Fetch weather data through Netlify Functions'],
+    image: './assets/stormsight-art.svg',
+    imageAlt: 'Project illustration of a radar display and weather forecast card',
+    artwork: true,
+    origin: 'github',
+    repository: 'https://github.com/farhansadat/StormSight',
+    demo: 'https://stormsight.netlify.app/',
+    demoLabel: 'Open StormSight'
+  }, {
+    id: 'queueup',
+    title: 'QueueUp Pro',
+    category: 'Business tools',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express'],
+    status: 'Source available',
+    summary: 'A QR-based queue system for businesses that serve customers in person.',
+    description: 'QueueUp Pro gives customers a way to join a service queue and gives staff tools to manage it. The source includes QR generation, real-time queue components, and a monitor view.',
+    highlights: ['Join a queue through a QR code', 'Display queue updates on a shared monitor', 'Manage queue entries and staff assignments'],
+    image: './assets/queueup-art.svg',
+    imageAlt: 'Project illustration showing a QR code and example queue tickets',
+    artwork: true,
+    origin: 'github',
+    repository: 'https://github.com/farhansadat/Queup'
+  }, {
+    id: 'original-portfolio',
+    title: 'Original Developer Portfolio',
+    category: 'Web',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    status: 'Source available',
+    summary: 'An earlier React portfolio with animated sections and a GitHub-powered project list.',
+    description: 'This is the earlier portfolio in the Developer-Portfolio repository, separate from the site you are browsing now. It uses React and Tailwind CSS for the interface, Framer Motion for transitions, and configurable GitHub repository fetching.',
+    highlights: ['Fetch project data from GitHub', 'Animate sections using Framer Motion', 'Switch between light and dark themes'],
+    image: './assets/portfolio-archive-art.svg',
+    imageAlt: 'Project illustration of a portfolio layout inside a browser frame',
+    artwork: true,
+    origin: 'github',
+    repository: 'https://github.com/farhansadat/Developer-Portfolio'
+  }, {
+    id: 'portfolio',
+    title: 'This portfolio',
+    category: 'Web',
+    status: 'Source available',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    summary: 'A project library with case studies, technical notes, and interactive demos.',
+    description: 'This site uses a single project catalog to generate the library and case studies. Search and filters run locally, and the same static build can be served without a backend.',
+    highlights: ['Browse or filter projects by category and technology', 'Switch themes and pause the homepage animation', 'Deploy the same static build to a preview or GitHub Pages'],
+    repository: 'https://github.com/farhansadat/dev-portfolio'
+  }]
+};

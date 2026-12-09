@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farhan Sadat | Software Portfolio</title>
+<meta name="description" content="Explore Farhan Sadat’s software projects, case studies, and interactive demos.">
+<meta property="og:title" content="Farhan Sadat | Software Portfolio">
+<meta property="og:description" content="Software projects, case studies, and interactive demos.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/icon.svg?v=13" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css?v=13"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=11"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=11"></script>
+<script defer src="./playroom.js?v=10"></script>
+<script defer src="./pixels.js?v=11"></script>
+<script defer src="./ambient.js?v=13"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="#home" aria-label="Farhan Sadat home"><span class="brand-mark" aria-hidden="true"><img src="./assets/icon.svg?v=13" width="36" height="36" alt=""></span><strong>Farhan Sadat</strong></a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#sound">Music</a><a href="#play">Playroom</a></nav>
+<button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light theme"><span aria-hidden="true">◐</span><span class="theme-label">Light</span></button>
+</div></header>
+<main id="content" tabindex="-1">
+<div id="home">
+  <section class="wrap hero ambient-surface" aria-labelledby="hero-title">
+    <div><p class="eyebrow"><span class="signal"></span> Software portfolio</p>
+    <h1 id="hero-title" tabindex="-1">Farhan<br><em>Sadat.</em></h1>
+    <p class="lede">I build web applications that make everyday tasks easier.</p>
+    <div class="actions"><a class="primary" href="#projects">Explore projects</a><a class="secondary" href="https://github.com/farhansadat">GitHub</a><a class="sound-jump" href="#sound">Visit the listening room</a></div></div>
+    <figure class="specimen">
+      <div class="stage" aria-hidden="true"><div class="ambient ambient-stage" aria-hidden="true"></div><div class="orbital-ring"></div><div class="medallion"><i></i><i></i><i></i><i></i><div class="face"><div class="code-chip"><img src="./assets/icon.svg?v=13" width="160" height="160" alt=""></div></div></div></div>
+      <figcaption><span>FS signature <small>3D monogram</small></span><div class="stage-controls"><button id="signature-motion" type="button" class="secondary motion" hidden>Pause motion</button><button type="button" class="secondary motion" data-ambient-motion aria-label="Animate decorative particles" aria-pressed="true" hidden>Drift on</button></div></figcaption>
+    </figure>
+  </section>
+  <section class="wrap launch-strip" aria-labelledby="launch-title">
+    <h2 id="launch-title">Quick launch</h2>
+    <div class="launch-grid">
+      <a class="launch-card" href="#project/luna">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 14v2m5-5v5m5-7v7"/></svg>
+        <span><strong>Luna</strong><span>Try the finance dashboard</span></span>
+      </a>
+      <a class="launch-card" href="#sound">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12a6.5 6.5 0 0 1 6.5-6.5m6.5 6.5a6.5 6.5 0 0 1-6.5 6.5"/></svg>
+        <span><strong>Listening Room</strong><span>Find a track and spin a record</span></span>
+      </a>
+      <a class="launch-card" href="#play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M7 12h5m-2.5-2.5v5m6.5-4h2m-3 3h2"/></svg>
+        <span><strong>Playroom</strong><span>Draw, solve a puzzle, or bend light</span></span>
+      </a>
+    </div>
+  </section>
+  <section class="manifest ambient-surface" aria-labelledby="tour-title"><div class="ambient ambient-left" aria-hidden="true"></div>
+    <div class="wrap manifest-inner"><div><p class="eyebrow">Project walkthrough</p><h2 id="tour-title">Take Luna for a spin.</h2><p>Start with the dashboard or see how the demo was built.</p>
+    <div class="tour-options" role="group" aria-label="Walkthrough mode"><button class="secondary" type="button" aria-pressed="true" data-tour="demo">Try it</button><button class="secondary" type="button" aria-pressed="false" data-tour="build">How it works</button></div></div>
+    <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
+    <a class="secondary" id="tour-link" href="#project/luna">Open Luna’s case study</a></article></div>
+  </section>
+  <section class="wrap github-shelf" aria-labelledby="github-title"><div><p class="eyebrow">From GitHub</p><h2 id="github-title">More projects to explore.</h2><p class="muted">See what each project does, try it when there’s a live version, or read the original code.</p></div><ul id="github-projects"></ul></section>
+  <section class="wrap about" id="about">
+    <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
+    <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul></div>
+  </section>
+</div>
+<section class="wrap library ambient-surface" id="projects" aria-labelledby="projects-title" hidden>
+  <div class="ambient" aria-hidden="true"></div>
+  <p class="eyebrow">Project library</p><h1 id="projects-title" tabindex="-1">Projects<span>.</span></h1>
+  <p class="lede">Explore working applications, try the demos, or get into the code.</p>
+  <details class="filter-panel"><summary>Search and filter</summary><div class="filters"><label>Search<input type="search" id="search" placeholder="Search projects" autocomplete="off"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Technology<select id="tech"><option value="">Any stack</option></select></label></div></details>
+  <p id="count" class="project-count" role="status"></p><div id="grid" class="grid"></div>
+</section>
+<section class="wrap detail" id="detail" hidden></section>
+<section id="play" class="playroom" aria-labelledby="play-title" hidden>
+  <div class="wrap">
+    <div class="play-intro"><div><p class="eyebrow"><span class="signal"></span> Interactive lab</p><h1 id="play-title" tabindex="-1">The playroom<span>.</span></h1><p class="lede">A few experiments to play with. Put a record on, or start wherever you like.</p></div><a class="secondary" href="#sound">Put on a record</a></div>
+    <div class="toy-grid">
+      <article class="toy-card orbit-toy" aria-labelledby="field-title">
+        <p class="eyebrow">Particle sandbox</p><h2 id="field-title">Orbit Lab</h2><p class="muted" id="field-help">Move your pointer or tap the field to bend the particles. Arrow keys move the point of attraction.</p>
+        <canvas id="particle-field" tabindex="0" role="img" aria-label="Interactive particle field" aria-describedby="field-help"></canvas>
+        <div class="toy-controls" role="group" aria-label="Particle patterns">
+          <button type="button" class="secondary" data-field="orbit" aria-pressed="true">Orbit</button><button type="button" class="secondary" data-field="wave" aria-pressed="false">Wave</button><button type="button" class="secondary" data-field="nebula" aria-pressed="false">Nebula</button><button type="button" class="secondary field-pause" id="field-pause">Pause motion</button>
+        </div>
+      </article>
+      <article class="toy-card circuit-toy" aria-labelledby="circuit-title">
+        <p class="eyebrow">Logic game</p><h2 id="circuit-title">Circuit Tiles</h2><p class="muted" id="circuit-help">Switch off every light. Each tile flips itself and its neighbors. Use Tab or the arrow keys to move.</p>
+        <div id="circuit-board" class="circuit-board" role="group" aria-label="Circuit puzzle board" aria-describedby="circuit-help"></div>
+        <p class="muted toy-status" id="circuit-status" role="status"></p>
+        <div class="toy-controls"><button class="secondary" type="button" id="circuit-hint">Hint</button><button class="secondary" type="button" id="circuit-reset">Restart</button><button class="primary" type="button" id="circuit-new">New board</button></div>
+      </article>
+      <article class="toy-card pixel-toy" aria-labelledby="pixel-title">
+        <div><p class="eyebrow">Drawing desk</p><h2 id="pixel-title">Pixel Studio</h2><p class="muted" id="pixel-help">Draw your own tiny cover art. Drag or tap to paint, or move with the arrow keys and press Space.</p>
+          <div class="pixel-palette" id="pixel-palette" role="group" aria-label="Paint colors"></div>
+          <div class="toy-controls"><button type="button" class="secondary" id="pixel-undo" disabled>Undo</button><button type="button" class="secondary" id="pixel-clear" disabled>Clear</button><button type="button" class="primary" id="pixel-save" disabled>Save PNG</button></div>
+          <p class="pixel-status muted" id="pixel-status" role="status">10 × 10 canvas</p>
+        </div><div class="pixel-grid" id="pixel-grid" role="group" aria-label="Pixel drawing canvas" aria-describedby="pixel-help"></div>
+      </article>
+      <article class="toy-card console-toy" aria-labelledby="terminal-title">
+        <div><p class="eyebrow">Retro interface</p><h2 id="terminal-title">Pocket Terminal</h2><p class="muted">A command-line shortcut to the portfolio. Try <code>help</code>, <code>music</code>, or <code>theme</code>.</p>
+          <div class="toy-controls" role="group" aria-label="Example commands"><button type="button" class="secondary" data-command="help">help</button><button type="button" class="secondary" data-command="music">music</button><button type="button" class="secondary" data-command="theme">theme</button></div></div>
+        <div class="console-shell"><div class="console-bar"><span aria-hidden="true">● ● ●</span><strong>pocket-terminal</strong></div><div class="console-feed" id="console-feed" role="log" aria-label="Terminal output"><p>Ready. Type help to see available commands.</p></div>
+          <form id="console-form" class="console-entry"><label for="console-input" aria-label="Terminal command">›</label><input id="console-input" aria-label="Terminal command" placeholder="Type a command" maxlength="48" autocomplete="off" spellcheck="false"><button type="submit" class="secondary">Run</button></form></div>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="listening ambient-surface" id="sound" aria-labelledby="sound-title" hidden><div class="ambient" aria-hidden="true"></div><div class="wrap listening-inner">
+<div class="listening-intro"><p class="eyebrow"><span class="signal"></span> Discover music</p><h1 id="sound-title" tabindex="-1">The listening <br>room<span>.</span></h1><p class="muted">Search for a mood, title, or artist. Play a record to add its sleeve to your crate.</p></div>
+<div class="record-shop">
+  <form id="music-search" class="music-search" role="search" aria-label="Music catalog">
+    <label for="music-query">Find a record</label><div class="music-field"><input type="search" id="music-query" maxlength="80" placeholder="Try jazz or a favorite artist" required><button class="primary" type="submit">Search</button></div>
+  </form>
+  <div class="stations" role="group" aria-label="Browse by mood"><button type="button" class="secondary" data-station="jazz">Late-night jazz</button><button type="button" class="secondary" data-station="ambient">Ambient</button><button type="button" class="secondary" data-station="piano">Piano</button><button type="button" class="secondary" data-station="electronic">Electronic</button></div>
+  <p class="catalog-credit"><a href="https://openverse.org/" target="_blank" rel="noopener noreferrer">Openverse</a> indexes open-license music, not the full commercial catalog.</p>
+  <p id="music-status" class="music-status muted" role="status">Pick a mood or search by title, artist, or genre.</p><button class="secondary view-deck" id="view-deck" type="button" hidden>View turntable</button>
+  <ol id="music-results" class="music-results" aria-label="Search results"></ol>
+  <details class="queue-panel" id="queue-panel"><summary>Queue <span id="queue-count">0</span></summary><p id="queue-empty" class="muted">Use Queue to line up a track, then press Next on the turntable.</p><ol id="music-queue" aria-label="Queued tracks"></ol></details>
+</div>
+<div class="turntable" id="turntable" role="region" aria-label="Turntable" tabindex="-1">
+  <div class="deck">
+    <div class="record-bay" aria-hidden="true">
+      <div class="plinth">
+        <div class="deck-mat"><div class="platter"><div class="disc"><div class="record-label">FS<small>STEREO</small></div></div></div><div class="tonearm"></div><i class="deck-dial"></i></div>
+        <div class="deck-badge"><span>FS STEREO</span><i></i><span>HI-FI</span></div>
+        <div class="lid-hinges"></div><div class="dust-cover"><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="crate"><div class="crate-head"><strong>Record crate</strong><span id="crate-count">0 played</span></div>
+      <p class="crate-empty" id="crate-empty">Your first sleeve goes here.</p><ol id="album-stack" class="album-stack" aria-label="Played records"></ol>
+    </div>
+  </div>
+  <div class="console">
+    <div class="now"><div><p class="eyebrow">On the turntable</p><p id="track-title">Select a track</p><p id="track-style" class="muted"></p><div id="track-credits" class="track-credits" hidden></div></div><button id="record-play" class="primary" type="button">Play</button></div>
+    <div class="scrub"><span id="elapsed" aria-hidden="true">0:00</span><input id="seek" type="range" min="0" max="0" step="any" value="0" aria-label="Track position" disabled><span id="duration" aria-hidden="true">0:00</span></div>
+    <div class="deck-controls"><label>Choose a track<select id="track-select"></select></label><div class="transport"><button type="button" class="secondary" id="track-prev" aria-label="Previous track">Prev</button><button type="button" class="secondary" id="track-next" aria-label="Next track">Next</button></div></div>
+    <div class="deck-controls deck-extras"><label class="volume">Volume<input type="range" min="0" max="1" step=".05" value=".45" id="record-volume"></label><label class="local-tracks"><span>Add your own audio</span><input id="local-tracks" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac,.aac" multiple aria-describedby="local-note"></label></div>
+    <p id="local-note" class="muted">Files stay on your device. Nothing is uploaded.</p><p id="record-status" role="status" class="muted"></p>
+    <audio id="record-audio" preload="none"></audio>
+  </div>
+</div></div></section>
+<dialog id="site-jump" aria-labelledby="jump-title"><div class="jump-heading"><h2 id="jump-title">Jump to</h2><form method="dialog"><button class="secondary" type="submit">Close</button></form></div><label for="jump-query">Filter destinations</label><input id="jump-query" type="search" placeholder="Search pages and projects" autocomplete="off"><ul id="jump-links"></ul><p id="jump-empty" class="muted" hidden>No matching destinations.</p></dialog>
+<button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
+<noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
+</main>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><img src="./assets/icon.svg?v=13" width="36" height="36" alt=""></span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button><button type="button" id="ambient-motion" data-ambient-motion aria-label="Animate decorative particles" aria-pressed="true" hidden>Particles: on</button></div></div></footer>
+</body></html>
