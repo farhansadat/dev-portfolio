@@ -10,6 +10,28 @@ function node(tag, value, cls) {
   return result;
 }
 function link(label, href) { const result = node('a', label); result.href = href; return result; }
+function demoLink(project) {
+  const result = link(project.demoLabel || 'Open live demo', project.demo);
+  result.className = 'primary project-cta';
+  result.target = '_blank';
+  result.rel = 'noopener noreferrer';
+  result.setAttribute('aria-label', (project.demoLabel || 'Open live demo') + ' (opens in a new tab)');
+  return result;
+}
+function inlineDemo(project) {
+  const player = node('details', '', 'demo-player');
+  player.append(node('summary', 'Run demo on this page'));
+  player.addEventListener('toggle', () => {
+    if (!player.open || player.querySelector('iframe')) return;
+    const frame = node('iframe');
+    frame.title = project.title + ' interactive demo';
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-modals');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    frame.src = project.demo;
+    player.append(frame);
+  });
+  return player;
+}
 function tags(project) {
   const list = node('ul', '', 'tags');
   for (const stack of project.tech) list.append(node('li', stack));
@@ -38,6 +60,7 @@ function renderGallery() {
     addImage(card, project);
     title.append(link(project.title, '#project/' + project.id));
     card.append(node('p', project.category, 'eyebrow'), title, node('p', project.summary, 'muted'), tags(project), node('p', project.status, 'muted'));
+    if (project.demo) card.append(demoLink(project));
     grid.append(card);
   }
   if (!projects.length) {
@@ -67,20 +90,19 @@ function route() {
   detail.replaceChildren(link('Back to projects', '#work'), heading);
   if (project) {
     detail.append(node('p', project.status, 'eyebrow'), node('p', project.description, 'lede'), tags(project));
+    if (project.demo) {
+      const actions = node('div', '', 'demo-actions');
+      actions.append(demoLink(project));
+      if (project.embedDemo) actions.append(inlineDemo(project));
+      detail.append(actions);
+    }
     addImage(detail, project);
     if (project.highlights?.length) {
       const highlights = node('ul', '', 'highlights');
       for (const point of project.highlights) highlights.append(node('li', point));
       detail.append(node('h2', 'What it does'), highlights);
     }
-    if (project.repository || project.demo) {
-      const links = node('ul', '', 'project-links');
-      for (const [label, url] of [['Source repository',project.repository],[project.demoLabel || 'Live demo',project.demo]]) {
-        if (!url) continue;
-        const item = node('li'); item.append(link(label, url)); links.append(item);
-      }
-      detail.append(links);
-    }
+    if (project.repository) detail.append(link('Source repository', project.repository));
     if (!project.demo) detail.append(node('p', 'No live demo is listed for this project.', 'muted'));
   }
   heading.focus();

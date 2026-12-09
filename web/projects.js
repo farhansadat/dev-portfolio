@@ -13,6 +13,7 @@ globalThis.PORTFOLIO = {
     imageAlt: 'Original Luna dashboard screenshot showing accounts, charts, and savings goals',
     repository: 'https://github.com/farhansadat/Luna-Expense-Tracker',
     demo: 'https://luna-try-demo.gentleoats16.chatgpt.site/',
-    demoLabel: 'Try Luna'
+    demoLabel: 'Try Luna',
+    embedDemo: true
   }]
 };
