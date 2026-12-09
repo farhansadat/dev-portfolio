@@ -44,8 +44,6 @@ input,select{background:var(--bg);color:var(--text);min-height:44px;border:1px s
 @media(max-width:620px){.hero,.manifest-inner,.about,.detail-section,.grid{grid-template-columns:1fr}.hero{padding-block:2.65rem;gap:2rem}.hero h1{font-size:clamp(3.9rem,15vw,5.9rem)}.bar{grid-template-columns:1fr auto;gap:0 .55rem;padding:.55rem 0 0}.bar nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:1.35rem}.bar .theme{grid-column:2;grid-row:1}.footer-inner>span{display:none}.footer-inner{gap:.65rem 1rem}.footer-inner div{gap:1rem}.stage{min-height:0;aspect-ratio:1.27}.card-body{padding:1.15rem}}
 .sound-jump{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;color:var(--muted)}
 .code-chip{width:63%;aspect-ratio:1;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .28s ease}
-.code-chip svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 10px #8bfab24f)}
-.code-chip rect{fill:#101e1c;stroke:#80bd9d;stroke-width:2}.code-chip .traces{fill:none;stroke:#88c2a4;stroke-width:2.5;stroke-linecap:round}.code-chip .glyph{fill:none;stroke:#bcf9d9;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.code-chip circle{fill:#a5ffd1}
 .listening{border-top:1px solid var(--line);background:var(--sub);padding-block:clamp(2.6rem,6.6vw,5.25rem)}
 .listening-inner{display:grid;grid-template-columns:minmax(0,.64fr) minmax(0,1.08fr);align-items:start;gap:clamp(1.7rem,6vw,5.5rem)}
 .listening h2{margin:.5rem 0 1rem}.listening-intro p:last-child{max-width:37ch;font-size:1.07rem}
@@ -170,11 +168,39 @@ input[type=range]{accent-color:var(--accent);min-height:29px;padding:0;cursor:po
 
 /* Quiet accents stay behind content and only animate when on screen. */
 .ambient-surface{position:relative;isolation:isolate}
-.ambient{position:absolute;z-index:-1;pointer-events:none;overflow:hidden;inset:0 0 auto auto;width:min(55%,37rem);height:min(100%,16rem);opacity:.63;mask-image:linear-gradient(90deg,transparent 1%,#000 29%,#000 90%,transparent)}
+.ambient{--star:#91f5c2;--star-halo:#8dffc894;position:absolute;z-index:-1;pointer-events:none;overflow:hidden;inset:0 0 auto auto;width:min(57%,39rem);height:min(100%,16rem);mask-image:linear-gradient(90deg,transparent 1%,#000 29%,#000 93%,transparent)}
+:root[data-theme=light] .ambient:not(.ambient-stage){--star:#168565;--star-halo:#16856556}
 .ambient-left{inset:0 auto auto 0}
 .listening .ambient{height:min(100%,26rem)}
-.ambient i{display:block;position:absolute;left:var(--x);top:var(--y);height:var(--size);width:var(--size);border-radius:50%;background:var(--accent);opacity:.34;box-shadow:0 0 9px color-mix(in srgb,var(--accent),transparent 40%)}
+.ambient i{display:block;position:absolute;left:var(--x);top:var(--y);height:var(--size);width:var(--size);border-radius:50%;background:var(--star);opacity:.6;box-shadow:0 0 9px var(--star-halo)}
+.ambient i.bright{opacity:.9;border-radius:20%;transform:rotate(45deg);box-shadow:0 0 13px 2px var(--star-halo)}
+.ambient-stage{inset:0;width:100%;height:100%;mask-image:none}
+.ambient-stage i{opacity:.78}
 .ambient.drifting i{animation:ambient-drift var(--duration) var(--delay) ease-in-out infinite alternate}
-@keyframes ambient-drift{0%{transform:translate(-5px,8px);opacity:.12}65%{opacity:.55}100%{transform:translate(14px,-15px);opacity:.24}}
-@media(prefers-reduced-motion:reduce){.ambient.drifting i{animation:none}}
+.ambient.drifting i.bright{animation-name:ambient-beacon}
+@keyframes ambient-drift{0%{transform:translate(-5px,8px);opacity:.55}65%{opacity:.88}100%{transform:translate(var(--lift),-16px);opacity:.66}}
+@keyframes ambient-beacon{from{transform:translate(-3px,5px) rotate(45deg);opacity:.79}to{transform:translate(var(--lift),-10px) rotate(85deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ambient.drifting i,.ambient.drifting i.bright{animation:none}}
 #ambient-motion:disabled{cursor:default}
+
+.brand .brand-mark{position:relative;display:grid;place-items:center;width:36px;height:36px;background:none;border:0;overflow:hidden;border-radius:9px}
+.brand-mark img{display:block;width:100%;height:auto}
+.brand-mark::after,.code-chip::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(112deg,transparent 26%,#d1fff544 49%,transparent 62%);transform:translateX(-110%)}
+.brand:hover .brand-mark::after,.brand:focus-visible .brand-mark::after{animation:mark-scan .65s ease-out}
+.code-chip{position:relative;overflow:hidden;border-radius:23%;background:#111d1d;box-shadow:0 0 0 1px #8cebcfa0,0 0 28px #8bffbd51}
+.code-chip img{display:block;width:100%;height:auto}
+.moving .code-chip::after{animation:mark-scan 8s ease-in-out infinite}
+@keyframes mark-scan{0%,12%{transform:translateX(-110%)}35%,100%{transform:translateX(110%)}}
+.stage-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.45rem}
+.stage-controls .motion{min-height:44px}
+.launch-strip{padding-block:0 clamp(2.2rem,4vw,3.8rem)}
+.launch-strip h2{font-size:clamp(1.35rem,3vw,2rem);margin-bottom:1rem}
+.launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.launch-card{min-height:84px;display:grid;grid-template-columns:2.55rem minmax(0,1fr);align-items:center;gap:.8rem;border:1px solid var(--line);border-radius:.7rem;padding:.85rem 1rem;background:var(--panel);text-decoration:none;transition:background .22s,border-color .22s,transform .22s}
+.launch-card:hover,.launch-card:focus-visible{border-color:var(--accent);background:var(--solid);transform:translateY(-3px)}
+.launch-card>span{display:grid;gap:.06rem}
+.launch-card>span span{color:var(--muted);font-size:.875rem;line-height:1.35}
+.launch-card svg{width:100%;padding:.4rem;border:1px solid var(--line);border-radius:.58rem;background:var(--sub);color:var(--accent)}
+@media(max-width:720px){.launch-grid{grid-template-columns:minmax(0,1fr);gap:.6rem}.launch-card{min-height:70px}}
+@media(max-width:385px){.specimen figcaption{align-items:flex-start;gap:.65rem;flex-direction:column}.stage-controls{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.launch-card{transition:none}.launch-card:hover,.launch-card:focus-visible{transform:none}.moving .code-chip::after,.brand:hover .brand-mark::after,.brand:focus-visible .brand-mark::after{animation:none}}

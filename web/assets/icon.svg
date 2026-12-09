@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#101419"/><path d="M17 46V18h15m-15 13h12m19-12H38v12h10v15H36" fill="none" stroke="#94ead0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+   <linearGradient id="frame" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#446d60"/><stop offset="1" stop-color="#183932"/></linearGradient>
+   <linearGradient id="ink" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#eefff7"/><stop offset="1" stop-color="#80edbb"/></linearGradient>
+ </defs>
+ <rect x="2" y="2" width="60" height="60" rx="14" fill="#101c1b" stroke="url(#frame)" stroke-width="2"/>
+ <path d="M7 20v-6a7 7 0 0 1 7-7h6m24 50h6a7 7 0 0 0 7-7v-6" fill="none" stroke="#7ee8b7" stroke-width="2" stroke-linecap="round"/>
+ <path d="M16 45V19h14M16 31h9m23-12h-8a7 7 0 0 0 0 14h2a6 6 0 0 1 0 12H30" fill="none" stroke="url(#ink)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="round"/>
+ <circle cx="53" cy="12" r="2" fill="#a2ffd0"/>
+ </svg>

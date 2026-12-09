@@ -69,3 +69,10 @@ assert.match(html,/id="github-projects"/);
 assert(ids.has('stormsight')&&ids.has('queueup')&&ids.has('original-portfolio'));
 
 assert.match(html,/id="ambient-motion"/);
+
+assert.match(html,/class="ambient ambient-stage"/);
+assert.match(html,/class="brand-mark"/);
+assert.equal((html.match(/data-ambient-motion/g)||[]).length,2);
+assert.equal((html.match(/class="launch-card"/g)||[]).length,3);
+assert.match(await readFile(new URL('assets/icon.svg',root),'utf8'), /id="ink"/);
+console.log('Brand assets, hero particles, and quick launch passed.');

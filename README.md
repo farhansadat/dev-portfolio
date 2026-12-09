@@ -16,11 +16,11 @@ The live Luna demo uses the original dashboard UI with fictional data, no sign-i
 
 The portfolio is a static site: it loads the project catalog locally and filters it in the browser. It has no database, account system, API keys, or npm dependencies. Music search calls the public Openverse API from the browser; selected audio streams directly from its provider. Theme preference is stored in the browser.
 
-The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has a walnut-style turntable with a hinged dust cover that opens during playback, Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
+The homepage has a custom FS monogram with pointer-responsive 3D motion, a bright particle field, and quick links to Luna, the Listening Room, and the Playroom. The listening room at `#sound` has a walnut-style turntable with a hinged dust cover that opens during playback, Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
 The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled particle field; Circuit Tiles, a solvable lights-out puzzle; Pixel Studio, a tiny drawing canvas with undo and PNG export; and Pocket Terminal, a small set of portfolio shortcuts. Music can continue playing while you explore.
 
-Decorative particles respect reduced-motion preferences and can be turned off in the footer.
+Decorative particles respect reduced-motion preferences and can be paused on the homepage or in the footer.
 
 ## Run locally
 
