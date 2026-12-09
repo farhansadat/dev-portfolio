@@ -39,7 +39,7 @@ function tags(project) {
 }
 function addImage(parent, project, cls) {
   if (!project.image) return;
-  const image = node('img', '', cls); image.src = project.image; image.alt = project.imageAlt || project.title; image.loading = 'lazy'; parent.append(image);
+  const image = node('img', '', [cls, project.artwork ? 'project-art' : ''].filter(Boolean).join(' ')); image.src = project.image; image.alt = project.imageAlt || project.title; image.loading = 'lazy'; parent.append(image);
 }
 function options(control, choices) {
   for (const value of [...new Set(choices)].sort()) {
@@ -70,6 +70,12 @@ function renderGallery() {
     study.setAttribute('aria-label', project.title + ' case study');
     if (project.demo) actions.append(demoLink(project));
     actions.append(study);
+    if(project.origin==='github'){
+      const source=link('GitHub',project.repository);
+      source.className='card-source';
+      source.setAttribute('aria-label',project.title+' on GitHub');
+      actions.append(source);
+    }
     body.append(actions);
     card.append(media, body);
     grid.append(card);
@@ -184,4 +190,11 @@ search.addEventListener('input', renderGallery);
 category.addEventListener('change', renderGallery);
 tech.addEventListener('change', renderGallery);
 addEventListener('hashchange', route);
+const recent=byId('github-projects');
+for(const project of data.projects.filter(entry=>entry.origin==='github')){
+  const item=node('li');
+  const a=link(project.title,'#project/'+project.id);
+  a.append(node('span',project.category,'muted'));
+  item.append(a);recent.append(item);
+}
 renderGallery(); route();

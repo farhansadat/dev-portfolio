@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'pixels.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -64,3 +64,6 @@ for(const mask of [1,512,0b0001010011100110,65535]){
 }
 assert.match(html,/id="play"/);
 console.log('Circuit rules, solvable boards, and Playroom assets passed.');
+assert.match(html,/id="pixel-grid"/);
+assert.match(html,/id="github-projects"/);
+assert(ids.has('stormsight')&&ids.has('queueup')&&ids.has('original-portfolio'));

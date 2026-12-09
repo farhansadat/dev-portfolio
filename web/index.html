@@ -8,9 +8,10 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=10"><script defer src="./projects.js?v=8"></script><script defer src="./app.js?v=10"></script><script defer src="./signature.js?v=8"></script>
-<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=10"></script>
+<link rel="stylesheet" href="./style.css?v=11"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=11"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=11"></script>
 <script defer src="./playroom.js?v=10"></script>
+<script defer src="./pixels.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -37,6 +38,7 @@
     <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
     <a class="secondary" id="tour-link" href="#project/luna">Open Luna’s case study</a></article></div>
   </section>
+  <section class="wrap github-shelf" aria-labelledby="github-title"><div><p class="eyebrow">From GitHub</p><h2 id="github-title">More projects to explore.</h2><p class="muted">See what each project does, try it when there’s a live version, or read the original code.</p></div><ul id="github-projects"></ul></section>
   <section class="wrap play-teaser" aria-label="Portfolio playground"><div><p class="eyebrow"><span class="signal"></span> Take a break</p><h2>Play with the portfolio.</h2><p class="muted">Bend light, solve a circuit, or navigate from a retro console.</p></div><a class="secondary" href="#play">Enter the playroom</a></section>
   <section class="wrap about" id="about">
     <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
@@ -66,6 +68,13 @@
         <div id="circuit-board" class="circuit-board" role="group" aria-label="Circuit puzzle board" aria-describedby="circuit-help"></div>
         <p class="muted toy-status" id="circuit-status" role="status"></p>
         <div class="toy-controls"><button class="secondary" type="button" id="circuit-hint">Hint</button><button class="secondary" type="button" id="circuit-reset">Restart</button><button class="primary" type="button" id="circuit-new">New board</button></div>
+      </article>
+      <article class="toy-card pixel-toy" aria-labelledby="pixel-title">
+        <div><p class="eyebrow">Drawing desk</p><h2 id="pixel-title">Pixel Studio</h2><p class="muted" id="pixel-help">Draw your own tiny cover art. Drag or tap to paint, or move with the arrow keys and press Space.</p>
+          <div class="pixel-palette" id="pixel-palette" role="group" aria-label="Paint colors"></div>
+          <div class="toy-controls"><button type="button" class="secondary" id="pixel-undo" disabled>Undo</button><button type="button" class="secondary" id="pixel-clear" disabled>Clear</button><button type="button" class="primary" id="pixel-save" disabled>Save PNG</button></div>
+          <p class="pixel-status muted" id="pixel-status" role="status">10 × 10 canvas</p>
+        </div><div class="pixel-grid" id="pixel-grid" role="group" aria-label="Pixel drawing canvas" aria-describedby="pixel-help"></div>
       </article>
       <article class="toy-card console-toy" aria-labelledby="terminal-title">
         <div><p class="eyebrow">Retro interface</p><h2 id="terminal-title">Pocket Terminal</h2><p class="muted">A command-line shortcut to the portfolio. Try <code>help</code>, <code>music</code>, or <code>theme</code>.</p>

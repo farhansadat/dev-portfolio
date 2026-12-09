@@ -7,6 +7,9 @@ A browsable index of my software projects. Each entry explains what the project 
 | Project | What it does | Stack | Source |
 | :--- | :--- | :--- | :--- |
 | **Luna** | Tracks accounts, transactions, spending, and savings goals in one personal finance dashboard. | React, TypeScript, Tailwind CSS, Supabase | [Source](https://github.com/farhansadat/Luna-Expense-Tracker) · [Try Luna](https://luna-try-demo.gentleoats16.chatgpt.site/) |
+| **StormSight** | Weather dashboard with city search, forecasts, and maps. | JavaScript, OpenWeatherMap, Netlify Functions | [Source](https://github.com/farhansadat/StormSight) · [Open StormSight](https://stormsight.netlify.app/) |
+| **QueueUp Pro** | QR-based intake and real-time queue management. | React, TypeScript, Tailwind CSS, Express | [Source](https://github.com/farhansadat/Queup) |
+| **Original Developer Portfolio** | Earlier React portfolio with animated sections and GitHub project fetching. | React, TypeScript, Tailwind CSS, Framer Motion | [Source](https://github.com/farhansadat/Developer-Portfolio) |
 | **Developer portfolio** | Presents the project library, case studies, and demos. | HTML, CSS, JavaScript | [Source](https://github.com/farhansadat/dev-portfolio) |
 
 The live Luna demo uses the original dashboard UI with fictional data, no sign-in, and browser-local edits. AI and receipt uploads are disabled in this public demo. See the [rebuild instructions](demos/luna/README.md). The original Luna application is maintained separately.
@@ -15,7 +18,7 @@ The portfolio is a static site: it loads the project catalog locally and filters
 
 The homepage has a pointer-responsive 3D coding mark with pause and reduced-motion support. The listening room at `#sound` has a walnut-style turntable with a hinged dust cover that opens during playback, Openverse music search, a manual queue, attribution links, five original browser-synthesized instrumentals, and clickable sleeves for every distinct track played during the visit. Visitors can also play local audio; files are not uploaded. No audio autoplays. The homepage walkthrough has two paths and the slash key opens quick navigation. The project library is at `#projects`; Luna’s case study is at `#project/luna`.
 
-The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled particle field; Circuit Tiles, a solvable lights-out puzzle; and Pocket Terminal, a small set of portfolio shortcuts. Music can continue playing while you explore.
+The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled particle field; Circuit Tiles, a solvable lights-out puzzle; Pixel Studio, a tiny drawing canvas with undo and PNG export; and Pocket Terminal, a small set of portfolio shortcuts. Music can continue playing while you explore.
 
 ## Run locally
 
@@ -48,6 +51,7 @@ The build produces `dist/`. Tests check JavaScript syntax, local build assets, a
 | `web/discovery.js` | Openverse search, safe source filtering, and attribution |
 | `web/explore.js` | Project walkthrough and quick navigation |
 | `web/playroom.js` | Particle sandbox, circuit puzzle, and terminal shortcuts |
+| `web/pixels.js` | Pixel drawing, colors, undo, and PNG export |
 | `demos/luna/` | Reproducible adaptation of the original Luna dashboard |
 | `scripts/` | Build and automated checks |
 | `.github/workflows/` | CI and GitHub Pages deployment |
