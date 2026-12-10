@@ -8,17 +8,17 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg?v=13" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=13"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=11"></script><script defer src="./signature.js?v=8"></script>
-<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=11"></script>
-<script defer src="./playroom.js?v=10"></script>
+<link rel="stylesheet" href="./style.css?v=15"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=15"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=12"></script>
+<script defer src="./playroom.js?v=12"></script>
 <script defer src="./pixels.js?v=11"></script>
-<script defer src="./ambient.js?v=13"></script>
+<script defer src="./cv.js?v=15"></script><script defer src="./ambient.js?v=13"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="#home" aria-label="Farhan Sadat home"><span class="brand-mark" aria-hidden="true"><img src="./assets/icon.svg?v=13" width="36" height="36" alt=""></span><strong>Farhan Sadat</strong></a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#sound">Music</a><a href="#play">Playroom</a></nav>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#cv">CV</a><a href="#sound">Music</a><a href="#play">Playroom</a></nav>
 <button type="button" class="theme" id="theme" aria-pressed="false" aria-label="Light theme"><span aria-hidden="true">◐</span><span class="theme-label">Light</span></button>
 </div></header>
 <main id="content" tabindex="-1">
@@ -59,9 +59,28 @@
   <section class="wrap github-shelf" aria-labelledby="github-title"><div><p class="eyebrow">From GitHub</p><h2 id="github-title">More projects to explore.</h2><p class="muted">See what each project does, try it when there’s a live version, or read the original code.</p></div><ul id="github-projects"></ul></section>
   <section class="wrap about" id="about">
     <div><p class="eyebrow">About</p><h2>From interface<br>to implementation.</h2></div>
-    <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul></div>
+    <div><p>I’m Farhan. I build web applications and document the technical choices behind them. This portfolio is where I share the projects, the code, and the parts you can try for yourself.</p><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul><a class="secondary cv-link" href="#cv">View CV</a></div>
   </section>
 </div>
+<section class="wrap cv-page" id="cv" aria-labelledby="cv-title" lang="en" hidden>
+  <div class="cv-header ambient-surface"><div class="ambient" aria-hidden="true"></div>
+    <div><h1 id="cv-title" tabindex="-1">CV</h1><p class="cv-name">Farhan Sadat</p><p id="cv-location" class="muted"></p></div>
+    <div class="cv-switch" role="group" aria-label="CV language">
+      <button type="button" class="secondary" data-cv-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" class="secondary" data-cv-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+    </div>
+  </div>
+  <div class="cv-grid">
+    <div class="cv-main">
+      <section aria-labelledby="cv-experience"><h2 id="cv-experience"></h2><div class="cv-timeline" id="cv-roles"></div></section>
+      <section aria-labelledby="cv-education"><h2 id="cv-education"></h2><div class="cv-timeline" id="cv-studies"></div></section>
+    </div>
+    <div class="cv-aside">
+      <section aria-labelledby="cv-skills"><h2 id="cv-skills"></h2><ul class="tags" id="cv-stack"></ul></section>
+      <section aria-labelledby="cv-languages"><h2 id="cv-languages"></h2><ul id="cv-proficiency"></ul></section>
+    </div>
+  </div>
+</section>
 <section class="wrap library ambient-surface" id="projects" aria-labelledby="projects-title" hidden>
   <div class="ambient" aria-hidden="true"></div>
   <p class="eyebrow">Project library</p><h1 id="projects-title" tabindex="-1">Projects<span>.</span></h1>
@@ -141,5 +160,5 @@
 <button id="mini-player" class="secondary" type="button" hidden>Pause music</button>
 <noscript><div class="wrap about"><p><a href="https://luna-try-demo.gentleoats16.chatgpt.site/">Try the Luna demo</a> or enable JavaScript to browse the projects.</p></div></noscript>
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><img src="./assets/icon.svg?v=13" width="36" height="36" alt=""></span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button><button type="button" id="ambient-motion" data-ambient-motion aria-label="Animate decorative particles" aria-pressed="true" hidden>Particles: on</button></div></div></footer>
+<footer><div class="wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><img src="./assets/icon.svg?v=13" width="36" height="36" alt=""></span><strong>Farhan Sadat</strong></a><span>Software portfolio</span><div><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#play">Playroom</a><a href="#sound">Listening room</a><a href="https://github.com/farhansadat">GitHub</a><button type="button" class="jump-open" aria-haspopup="dialog" hidden>Quick jump <kbd>/</kbd></button><button type="button" id="ambient-motion" data-ambient-motion aria-label="Animate decorative particles" aria-pressed="true" hidden>Particles: on</button></div></div></footer>
 </body></html>

@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --check web/signature.js && node --check web/app.js && node --check web/vinyl.js && node --check web/explore.js && node --check web/playroom.js && node --check web/pixels.js && node --check web/ambient.js && node scripts/test.mjs"
+    "test": "node --check web/signature.js && node --check web/app.js && node --check web/vinyl.js && node --check web/explore.js && node --check web/playroom.js && node --check web/pixels.js && node --check web/cv.js && node --check web/ambient.js && node scripts/test.mjs"
   }
 }

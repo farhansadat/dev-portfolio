@@ -22,6 +22,8 @@ The Playroom at `#play` includes Orbit Lab, a pointer- and keyboard-controlled p
 
 Decorative particles respect reduced-motion preferences and can be paused on the homepage or in the footer.
 
+The [CV](https://farhansadat.github.io/dev-portfolio/#cv) has English and German views and expandable experience entries. It excludes the original CV files and private contact and reference details.
+
 ## Run locally
 
 ```bash
@@ -64,6 +66,6 @@ Add one entry to `web/projects.js` with a unique ID, a short description, a cate
 
 ## Deploy
 
-Public hosting is not enabled by this PR. To deploy after review, set this repository’s **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The deployment workflow builds and tests the site before publishing it. Use **Actions → Deploy portfolio → Run workflow** to publish an existing reviewed commit, or merge a later change into `main`.
+The portfolio is live on [GitHub Pages](https://farhansadat.github.io/dev-portfolio/). The **Deploy portfolio** workflow builds, tests, and publishes from `main`. To republish the current version without a new commit, use **Actions → Deploy portfolio → Run workflow**.
 
 Keep unfinished work on a branch and open a PR for review. Review and merge from your GitHub account; do not commit secrets or personal contact details.
