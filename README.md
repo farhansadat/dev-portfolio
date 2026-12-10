@@ -24,6 +24,8 @@ Decorative particles respect reduced-motion preferences and can be paused on the
 
 The [CV](https://farhansadat.github.io/dev-portfolio/#cv) has English and German views and expandable experience entries. It excludes the original CV files and private contact and reference details.
 
+The Contact page at `#contact` links to LinkedIn for messages and GitHub for code. It is reachable from the navigation, project gallery, and CV. It does not publish an email address or collect messages on the site.
+
 ## Run locally
 
 ```bash

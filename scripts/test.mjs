@@ -94,3 +94,9 @@ console.log('Brand assets, hero particles, and quick launch passed.');
 
 const appScript = await readFile(new URL('app.js', root), 'utf8');
 assert.match(appScript, /setAttribute\('sandbox', '[^']*\ballow-forms\b[^']*'\)/, 'Embedded Luna must allow form submission');
+
+assert.match(html, /id="contact"/);
+assert.equal((html.match(/href="#contact"/g)||[]).length,4);
+assert.match(html, /href="https:\/\/de\.linkedin\.com\/in\/alimullahsadat"/);
+assert.doesNotMatch(html, /mailto:/i);
+console.log('Contact entry points and professional profile link passed.');
