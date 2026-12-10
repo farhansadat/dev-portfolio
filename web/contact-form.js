@@ -9,6 +9,9 @@ if (typeof document !== 'undefined') {
   const form = document.getElementById('contact-form');
   const status = document.getElementById('contact-form-status');
   const button = form.querySelector('button[type="submit"]');
+  const label = document.getElementById('contact-send-label');
+  const progress = document.getElementById('contact-send-progress');
+  const indicator = form.querySelector('.send-indicator');
   const token = document.querySelector('meta[name="portfolio-contact-relay"]').content.trim();
   const endpoint = contactRelayUrl(token);
   const message = form.elements.namedItem('message');
@@ -45,10 +48,21 @@ if (typeof document !== 'undefined') {
   });
   showTopic();
   showCount();
-  window.addEventListener('pageshow', () => { showTopic(); showCount(); });
+  let sending = false;
+  let delayTimer;
+  function resetSubmission() {
+    clearTimeout(delayTimer);
+    sending = false;
+    button.disabled = !endpoint;
+    indicator.hidden = true;
+    label.textContent = 'Send message';
+    progress.hidden = true;
+    progress.textContent = '';
+  }
+  window.addEventListener('pageshow', () => { showTopic(); showCount(); resetSubmission(); });
 
   form.addEventListener('submit', event => {
-    if (!endpoint) {
+    if (!endpoint || sending) {
       event.preventDefault();
       return;
     }
@@ -57,7 +71,17 @@ if (typeof document !== 'undefined') {
       event.preventDefault();
       message.setCustomValidity('Please enter at least 10 characters.');
       message.reportValidity();
+      return;
     }
+    sending = true;
+    indicator.hidden = false;
+    label.textContent = 'Sending…';
+    button.disabled = true;
+    progress.hidden = false;
+    progress.textContent = 'Opening FormSubmit. Complete the spam check if one appears.';
+    delayTimer = setTimeout(() => {
+      progress.textContent = 'Still waiting on FormSubmit. Please don’t send again yet.';
+    }, 8000);
   });
   message.addEventListener('input', () => {
     message.setCustomValidity('');
