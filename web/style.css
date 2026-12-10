@@ -291,3 +291,16 @@ input[type=range]{accent-color:var(--accent);min-height:29px;padding:0;cursor:po
 #contact-count{font:500 .78rem/1.55 var(--mono);white-space:nowrap}
 @media(max-width:680px){.contact-panel{grid-template-columns:minmax(0,1fr)}.contact-signal svg{height:74px}.contact-signal{max-width:19rem}}
 @media(prefers-reduced-motion:reduce){.contact-signal.receiving .signal-line{animation:none;stroke-dasharray:none}.topic-options span{transition:none}}
+
+.contact-send-row{display:flex;align-items:center;gap:.65rem .85rem;flex-wrap:wrap}
+.contact-send-row button{display:inline-flex;align-items:center;gap:.55rem}
+.contact-send-row p{flex:1 1 11rem;font-size:.875rem;line-height:1.4;margin:0}
+.send-indicator{width:.9rem;height:.9rem;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:contact-wait .8s linear infinite}
+@keyframes contact-wait{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.send-indicator{animation:none}}
+
+/* Portrait placement is part of the CV; the original JPEG stays unmodified. */
+.cv-identity{display:grid;min-width:0;grid-template-columns:clamp(4.5rem,10vw,8rem) minmax(0,1fr);align-items:center;gap:clamp(.65rem,2.4vw,1.55rem)}
+.cv-portrait{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;object-fit:cover;background:var(--panel);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
+.cv-identity .cv-name{margin-top:.55rem}
+@media(max-width:620px){.cv-header{flex-wrap:wrap}.cv-header h1{font-size:clamp(2rem,7.8vw,3rem)}}

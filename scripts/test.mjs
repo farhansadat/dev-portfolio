@@ -107,7 +107,7 @@ vm.runInNewContext(relayScript, relay);
 assert.equal(relay.contactRelayUrl('0123456789abcdef0123456789abcdef'), 'https://formsubmit.co/0123456789abcdef0123456789abcdef');
 for (const value of ['', 'example@example.com', '../track', 'https://example.com/form']) assert.equal(relay.contactRelayUrl(value), null);
 assert.match(html, /id="contact-form" method="post"/);
-assert.match(html, /<button class="primary" type="submit" disabled>Send message/);
+assert.match(html, /<button class="primary" type="submit" disabled><span/);
 assert.match(html, /name="portfolio-contact-relay" content="[a-zA-Z0-9_-]*"/);
 console.log('Contact relay validation, fields and fail-closed behavior passed.');
 
@@ -116,3 +116,52 @@ assert.match(html,/id="contact-count"/);
 assert.match(html,/id="contact-message-hint"/);
 assert.match(html,/class="contact-signal" aria-hidden="true"/);
 console.log('Interactive contact topics and message guidance passed.');
+
+const handlers = {};
+const timers = new Map();
+let timerId = 0;
+const mockedMessage = {value:'short',maxLength:3000,setCustomValidity(){},reportValidity(){},addEventListener(){}};
+const mockedTopic = {value:'Project question'};
+const mockNode = () => ({textContent:'',hidden:true,disabled:true});
+const formFields = Object.fromEntries(['contact-form-status','contact-count','contact-message-hint','contact-channel','contact-send-label','contact-send-progress'].map(id=>[id,mockNode()]));
+const mockSubmit = mockNode(), mockIndicator = mockNode();
+formFields['contact-form'] = {
+  elements:{namedItem:n=>n==='message'?mockedMessage:mockedTopic},
+  querySelector:s=>s==='.send-indicator'?mockIndicator:mockSubmit,
+  addEventListener(name,fn){handlers[name]=fn;}
+};
+vm.runInNewContext(relayScript,{
+  document:{getElementById:id=>formFields[id],querySelector:s=>s.startsWith('meta')
+    ? {content:'0123456789abcdef0123456789abcdef'}
+    : {classList:{add(){},remove(){}}}},
+  window:{addEventListener(name,fn){handlers[name]=fn;}},
+  setTimeout(fn){timers.set(++timerId, fn);return timerId;},
+  clearTimeout(id){timers.delete(id);}
+});
+let blocked=false;
+const fakeEvent={preventDefault(){blocked=true;}};
+handlers.submit(fakeEvent);
+assert.equal(blocked,true);
+assert.equal(mockSubmit.disabled,false);
+mockedMessage.value='My mock submission has enough characters.';
+blocked=false;
+handlers.submit(fakeEvent);
+assert.equal(blocked,false);
+assert.equal(mockSubmit.disabled,true);
+assert.equal(mockIndicator.hidden,false);
+assert.equal(formFields['contact-send-label'].textContent,'Sending…');
+handlers.submit(fakeEvent);
+assert.equal(blocked,true,'A second send is blocked during navigation');
+for(const callback of timers.values()) callback();
+assert.match(formFields['contact-send-progress'].textContent,/Still waiting/);
+handlers.pageshow();
+assert.equal(mockSubmit.disabled,false);
+assert.equal(formFields['contact-send-progress'].hidden,true);
+console.log('Contact send feedback, duplicate protection, and Back navigation passed.');
+
+assert.match(html, /class="cv-portrait" src="\.\/assets\/farhan-portrait\.jpg"/);
+assert.match(html, /loading="lazy" decoding="async" alt="Portrait of Farhan Sadat"/);
+const portrait = await readFile(new URL('assets/farhan-portrait.jpg',root));
+assert.equal(portrait.readUInt16BE(0),0xffd8);
+assert(portrait.length < 310000);
+console.log('CV portrait asset and alternative text passed.');

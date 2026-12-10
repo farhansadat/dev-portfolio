@@ -8,13 +8,13 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg?v=13" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=18"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=16"></script><script defer src="./signature.js?v=8"></script>
+<link rel="stylesheet" href="./style.css?v=20"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=16"></script><script defer src="./signature.js?v=8"></script>
 <script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=16"></script>
 <script defer src="./playroom.js?v=12"></script>
 <script defer src="./pixels.js?v=11"></script>
 <script defer src="./cv.js?v=16"></script><script defer src="./ambient.js?v=13"></script>
 <meta name="portfolio-contact-relay" content="f3c1e0f8906d0e7afbabc519da4f0ab3">
-<script defer src="./contact-form.js?v=18"></script>
+<script defer src="./contact-form.js?v=19"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -66,7 +66,10 @@
 </div>
 <section class="wrap cv-page" id="cv" aria-labelledby="cv-title" lang="en" hidden>
   <div class="cv-header ambient-surface"><div class="ambient" aria-hidden="true"></div>
-    <div><h1 id="cv-title" tabindex="-1">CV</h1><p class="cv-name">Farhan Sadat</p><p id="cv-location" class="muted"></p></div>
+    <div class="cv-identity">
+      <img class="cv-portrait" src="./assets/farhan-portrait.jpg" width="1254" height="1254" loading="lazy" decoding="async" alt="Portrait of Farhan Sadat">
+      <div><h1 id="cv-title" tabindex="-1">CV</h1><p class="cv-name">Farhan Sadat</p><p id="cv-location" class="muted"></p></div>
+    </div>
     <div class="cv-switch" role="group" aria-label="CV language">
       <button type="button" class="secondary" data-cv-lang="en" lang="en" aria-pressed="true">English</button>
       <button type="button" class="secondary" data-cv-lang="de" lang="de" aria-pressed="false">Deutsch</button>
@@ -121,7 +124,10 @@
         <input type="hidden" name="_subject" value="New message from the developer portfolio">
         <div hidden><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <p id="contact-privacy" class="muted">FormSubmit forwards your message and reply address and may show a spam check. Please don’t include sensitive information.</p>
-        <button class="primary" type="submit" disabled>Send message</button>
+        <div class="contact-send-row">
+          <button class="primary" type="submit" disabled><span class="send-indicator" aria-hidden="true" hidden></span><span id="contact-send-label">Send message</span></button>
+          <p id="contact-send-progress" class="muted" role="status" hidden></p>
+        </div>
         <p id="contact-form-status" class="muted" role="status">Email forwarding isn’t active yet. You can message me on LinkedIn instead.</p>
       </form>
     </div>
