@@ -165,3 +165,9 @@ const portrait = await readFile(new URL('assets/farhan-portrait.jpg',root));
 assert.equal(portrait.readUInt16BE(0),0xffd8);
 assert(portrait.length < 310000);
 console.log('CV portrait asset and alternative text passed.');
+
+assert.doesNotMatch(html,/href="#about"|id="about"/);
+assert.doesNotMatch(await readFile(new URL('explore.js',root),'utf8'), /#about/);
+assert.doesNotMatch(await readFile(new URL('playroom.js',root),'utf8'), /#about/);
+assert.match(appScript,/path === 'about'\s*\)\s*\{\s*path = 'home'/);
+console.log('Removed About navigation and preserved old About links.');

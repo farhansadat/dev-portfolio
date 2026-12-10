@@ -97,7 +97,11 @@ function route() {
     return;
   }
   if (path === 'work') path = 'projects';
-  if (path === 'content') path = 'about';
+  if (path === 'about') {
+    path = 'home';
+    history.replaceState(null, '', '#home');
+  }
+  if (path === 'content') path = 'home';
   const isDetail = path.startsWith('project/'), isLibrary = path === 'projects';
   detail.hidden = !isDetail;
   library.hidden = !isLibrary;
@@ -106,7 +110,7 @@ function route() {
   byId('cv').hidden = path !== 'cv';
   byId('play').hidden = path !== 'play';
   byId('sound').hidden = path !== 'sound';
-  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : path === 'play' ? '#play' : path === 'cv' ? '#cv' : path === 'contact' ? '#contact' : '#home';
+  const active = isLibrary || isDetail ? '#projects' : path === 'sound' ? '#sound' : path === 'play' ? '#play' : path === 'cv' ? '#cv' : path === 'contact' ? '#contact' : '#home';
   for (const item of document.querySelectorAll('nav a')) {
     if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
@@ -131,12 +135,6 @@ function route() {
         if (previousPath) sound.querySelector('h1').focus({preventScroll: true});
         scrollTo(0,0);
       });
-    } else if (path === 'about') {
-      const about = byId('about');
-      const heading = about.querySelector('h2');
-      heading.tabIndex = -1;
-      if (previousPath) heading.focus({preventScroll: true});
-      requestAnimationFrame(() => about.scrollIntoView());
     } else {
       if (previousPath) byId('hero-title').focus({preventScroll: true});
       scrollTo(0, 0);
