@@ -11,13 +11,47 @@ if (typeof document !== 'undefined') {
   const button = form.querySelector('button[type="submit"]');
   const token = document.querySelector('meta[name="portfolio-contact-relay"]').content.trim();
   const endpoint = contactRelayUrl(token);
+  const message = form.elements.namedItem('message');
+  const topic = form.elements.namedItem('topic');
+  const count = document.getElementById('contact-count');
+  const hint = document.getElementById('contact-message-hint');
+  const channel = document.getElementById('contact-channel');
+  const visual = document.querySelector('.contact-signal');
+  const topics = new Map([
+    ['Project question', ['PROJECTS', 'Mention the project and what you’d like to know.']],
+    ['Collaboration', ['COLLABORATION', 'Tell me what you have in mind and any timeline.']],
+    ['Opportunity', ['OPPORTUNITIES', 'Share the role, the team, and what you’re looking for.']],
+    ['Other', ['GENERAL', 'A little context helps me give you a useful reply.']]
+  ]);
+  let pulseTimer;
+  function showTopic() {
+    const [label, help] = topics.get(topic.value) || topics.get('Other');
+    channel.textContent = label;
+    hint.textContent = help;
+  }
+  function showCount() {
+    count.textContent = message.value.length.toLocaleString('en') + ' / ' + message.maxLength.toLocaleString('en');
+  }
+  function flashSignal() {
+    visual.classList.add('receiving');
+    clearTimeout(pulseTimer);
+    pulseTimer = setTimeout(() => visual.classList.remove('receiving'), 700);
+  }
+  form.addEventListener('change', event => {
+    if (event.target.name === 'topic') {
+      showTopic();
+      flashSignal();
+    }
+  });
+  showTopic();
+  showCount();
+  window.addEventListener('pageshow', () => { showTopic(); showCount(); });
 
   form.addEventListener('submit', event => {
     if (!endpoint) {
       event.preventDefault();
       return;
     }
-    const message = form.elements.namedItem('message');
     const valid = message.value.trim().length >= 10;
     if (!valid) {
       event.preventDefault();
@@ -25,7 +59,11 @@ if (typeof document !== 'undefined') {
       message.reportValidity();
     }
   });
-  form.elements.namedItem('message').addEventListener('input', event => event.currentTarget.setCustomValidity(''));
+  message.addEventListener('input', () => {
+    message.setCustomValidity('');
+    showCount();
+    flashSignal();
+  });
   if (endpoint) {
     form.action = endpoint;
     button.disabled = false;

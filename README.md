@@ -24,7 +24,7 @@ Decorative particles respect reduced-motion preferences and can be paused on the
 
 The [CV](https://farhansadat.github.io/dev-portfolio/#cv) has English and German views and expandable experience entries. It excludes the original CV files and private contact and reference details.
 
-The Contact page at `#contact` links to LinkedIn for messages and GitHub for code. It is reachable from the navigation, project gallery, and CV. The contact form hands submissions to FormSubmit, not a portfolio server. Before enabling it, activate the destination inbox and put only its public relay ID in the `portfolio-contact-relay` meta tag. Leave the tag empty to disable submission. Never commit the inbox address or an activation link.
+The Contact page at `#contact` links to LinkedIn for messages and GitHub for code. It is reachable from the navigation, project gallery, and CV. The form offers message topics and a live character count, then hands submissions to FormSubmit, not a portfolio server. Before enabling it, activate the destination inbox and put only its public relay ID in the `portfolio-contact-relay` meta tag. Leave the tag empty to disable submission. Never commit the inbox address or an activation link.
 
 ## Run locally
 

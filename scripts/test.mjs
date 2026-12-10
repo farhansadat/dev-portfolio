@@ -110,3 +110,9 @@ assert.match(html, /id="contact-form" method="post"/);
 assert.match(html, /<button class="primary" type="submit" disabled>Send message/);
 assert.match(html, /name="portfolio-contact-relay" content="[a-zA-Z0-9_-]*"/);
 console.log('Contact relay validation, fields and fail-closed behavior passed.');
+
+assert.equal((html.match(/type="radio" name="topic"/g)||[]).length,4);
+assert.match(html,/id="contact-count"/);
+assert.match(html,/id="contact-message-hint"/);
+assert.match(html,/class="contact-signal" aria-hidden="true"/);
+console.log('Interactive contact topics and message guidance passed.');
