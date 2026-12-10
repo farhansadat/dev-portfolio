@@ -15,7 +15,7 @@
   const dialog=document.querySelector('#site-jump'), open=document.querySelector('.jump-open');
   if(typeof dialog.showModal!=='function')return;
   const query=document.querySelector('#jump-query'), list=document.querySelector('#jump-links'), empty=document.querySelector('#jump-empty');
-  const entries=[['Home','#home','Portfolio overview'],['Projects','#projects','Browse and filter'],['Listening room','#sound','Search music and play records'],['Playroom','#play','Orbit Lab, Circuit Tiles, and Pocket Terminal'],['About','#about','Meet Farhan'],['CV','#cv','Experience and education · English / Deutsch'],...globalThis.PORTFOLIO.projects.map(project=>[project.title,'#project/'+project.id,'Case study · '+project.category])];
+  const entries=[['Home','#home','Portfolio overview'],['Projects','#projects','Browse and filter'],['Listening room','#sound','Search music and play records'],['Playroom','#play','Orbit Lab, Circuit Tiles, and Pocket Terminal'],['About','#about','Meet Farhan'],['CV','#cv','Experience and education · English / Deutsch'],['Contact','#contact','Message Farhan on LinkedIn'],...globalThis.PORTFOLIO.projects.map(project=>[project.title,'#project/'+project.id,'Case study · '+project.category])];
   open.hidden=false;
   function show(){
     if(dialog.open)return;

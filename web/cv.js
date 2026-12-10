@@ -2,7 +2,7 @@
 
 const CV = {
   en: {
-    title: 'CV', location: 'Bonn, Germany', experience: 'Experience', education: 'Education', languages: 'Languages', skills: 'Technical skills',
+    title: 'CV', location: 'Bonn, Germany', experience: 'Experience', education: 'Education', languages: 'Languages', skills: 'Technical skills', contact: 'Get in touch',
     roles: [
       ['Rosalyn.ai', 'Volunteer exam proctor & customer support', 'May 2022 – present', 'Automated support workflows with Intercom and Google Sheets, wrote reproducible bug reports, and co-led an international team of six.'],
       ['Rakort Information Technologies', 'Network engineering intern', 'Sep 2020 – Jul 2021', 'Built a DHCP/DNS server and a hotspot application.'],
@@ -17,7 +17,7 @@ const CV = {
     proficiency: ['Dari (Persian) and Pashto: native', 'English and Turkish: fluent', 'German: B1 certified, B2 in progress']
   },
   de: {
-    title: 'Lebenslauf', location: 'Bonn, Deutschland', experience: 'Erfahrung', education: 'Bildung', languages: 'Sprachen', skills: 'IT-Kenntnisse',
+    title: 'Lebenslauf', location: 'Bonn, Deutschland', experience: 'Erfahrung', education: 'Bildung', languages: 'Sprachen', skills: 'IT-Kenntnisse', contact: 'Kontakt aufnehmen',
     roles: [
       ['Rosalyn.ai', 'Ehrenamtliche Prüfungsaufsicht und Kundensupport', 'Mai 2022 – heute', 'Automatisierte Supportabläufe mit Intercom und Google Sheets, erstellte reproduzierbare Fehlerberichte und leitete gemeinsam ein internationales Team mit sechs Mitgliedern.'],
       ['Rakort Information Technologies', 'Praktikum in der Netzwerktechnik', 'Sept. 2020 – Juli 2021', 'Richtete einen DHCP-/DNS-Server ein und entwickelte eine Hotspot-Anwendung.'],
@@ -68,7 +68,7 @@ if (typeof document !== 'undefined') {
     language = Object.hasOwn(CV, next) ? next : 'en';
     const copy = CV[language];
     panel.lang = language;
-    for (const key of ['title','location','experience','education','languages','skills']) {
+    for (const key of ['title','location','experience','education','languages','skills','contact']) {
       document.getElementById('cv-' + key).textContent = copy[key];
     }
     for (const button of controls) button.setAttribute('aria-pressed', String(button.dataset.cvLang === language));

@@ -97,24 +97,28 @@ function route() {
     return;
   }
   if (path === 'work') path = 'projects';
-  if (path === 'contact' || path === 'content') path = 'about';
+  if (path === 'content') path = 'about';
   const isDetail = path.startsWith('project/'), isLibrary = path === 'projects';
   detail.hidden = !isDetail;
   library.hidden = !isLibrary;
-  home.hidden = isDetail || isLibrary || path === 'sound' || path === 'play' || path === 'cv';
+  home.hidden = isDetail || isLibrary || path === 'sound' || path === 'play' || path === 'cv' || path === 'contact';
+  byId('contact').hidden = path !== 'contact';
   byId('cv').hidden = path !== 'cv';
   byId('play').hidden = path !== 'play';
   byId('sound').hidden = path !== 'sound';
-  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : path === 'play' ? '#play' : path === 'cv' ? '#cv' : '#home';
+  const active = isLibrary || isDetail ? '#projects' : path === 'about' ? '#about' : path === 'sound' ? '#sound' : path === 'play' ? '#play' : path === 'cv' ? '#cv' : path === 'contact' ? '#contact' : '#home';
   for (const item of document.querySelectorAll('nav a')) {
     if (item.getAttribute('href') === active) item.setAttribute('aria-current', 'page');
     else item.removeAttribute('aria-current');
   }
   if (!isDetail) {
-    document.title = isLibrary ? 'Projects | Farhan Sadat' : path === 'sound' ? 'Listening Room | Farhan Sadat' : path === 'play' ? 'Playroom | Farhan Sadat' : path === 'cv' ? byId('cv-title').textContent + ' | Farhan Sadat' : 'Farhan Sadat | Software Portfolio';
+    document.title = isLibrary ? 'Projects | Farhan Sadat' : path === 'sound' ? 'Listening Room | Farhan Sadat' : path === 'play' ? 'Playroom | Farhan Sadat' : path === 'cv' ? byId('cv-title').textContent + ' | Farhan Sadat' : path === 'contact' ? 'Contact | Farhan Sadat' : 'Farhan Sadat | Software Portfolio';
     if (isLibrary) {
       if (previousPath) byId('projects-title').focus({preventScroll: true});
       scrollTo(0, 0);
+    } else if (path === 'contact') {
+      if (previousPath) byId('contact-title').focus({preventScroll: true});
+      scrollTo(0,0);
     } else if (path === 'cv') {
       if (previousPath) byId('cv-title').focus({preventScroll: true});
       scrollTo(0,0);
