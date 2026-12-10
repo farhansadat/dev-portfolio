@@ -25,7 +25,7 @@ function inlineDemo(project) {
     if (!player.open || player.querySelector('iframe')) return;
     const frame = node('iframe');
     frame.title = project.title + ' interactive demo';
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-modals');
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-modals allow-forms');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     frame.src = project.demo;
     player.append(frame);

@@ -76,3 +76,6 @@ assert.equal((html.match(/data-ambient-motion/g)||[]).length,2);
 assert.equal((html.match(/class="launch-card"/g)||[]).length,3);
 assert.match(await readFile(new URL('assets/icon.svg',root),'utf8'), /id="ink"/);
 console.log('Brand assets, hero particles, and quick launch passed.');
+
+const appScript = await readFile(new URL('app.js', root), 'utf8');
+assert.match(appScript, /setAttribute\('sandbox', '[^']*\ballow-forms\b[^']*'\)/, 'Embedded Luna must allow form submission');
