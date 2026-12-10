@@ -156,7 +156,7 @@
   load();
 
   const feed=$('console-feed'), input=$('console-input');
-  const destinations={home:'#home',projects:'#projects',luna:'#project/luna',music:'#sound',about:'#about',play:'#play'};
+  const destinations={home:'#home',projects:'#projects',luna:'#project/luna',music:'#sound',about:'#about',cv:'#cv',play:'#play'};
   function write(message){
     const line=document.createElement('p');line.textContent=message;
     feed.append(line);if(feed.childElementCount>20)feed.firstElementChild.remove();
@@ -166,7 +166,7 @@
     const cmd=raw.trim().toLowerCase();if(!cmd)return;
     if(cmd==='clear'){feed.replaceChildren();return;}
     write('› '+cmd);
-    if(cmd==='help')write('home · projects · luna · music · about · play · theme · clear');
+    if(cmd==='help')write('home · projects · luna · music · about · cv · play · theme · clear');
     else if(cmd==='theme'){
       $('theme').click();
       write('Theme set to '+document.documentElement.dataset.theme+'.');

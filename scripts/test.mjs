@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'pixels.js', 'ambient.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'pixels.js', 'cv.js', 'ambient.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -68,7 +68,22 @@ assert.match(html,/id="pixel-grid"/);
 assert.match(html,/id="github-projects"/);
 assert(ids.has('stormsight')&&ids.has('queueup')&&ids.has('original-portfolio'));
 
+const cv = {};
+const cvCode = await readFile(new URL('cv.js',root),'utf8');
+vm.runInNewContext(cvCode,cv);
+const {en,de} = vm.runInNewContext('CV',cv);
+assert.deepEqual(Object.keys(en),Object.keys(de));
+for(const key of ['roles','studies']) {
+  assert.equal(en[key].length,de[key].length);
+  for (const [i,row] of en[key].entries()) assert.equal(row.length,de[key][i].length);
+}
+assert.equal(en.title,'CV');
+assert.equal(de.title,'Lebenslauf');
+assert.match(html,/id="cv"/);
+assert.match(html,/href="#cv"/);
 assert.match(html,/id="ambient-motion"/);
+assert.doesNotMatch(cvCode,/@|\+49|\.pdf\b/);
+console.log('CV language parity and ambient motion assets passed.');
 
 assert.match(html,/class="ambient ambient-stage"/);
 assert.match(html,/class="brand-mark"/);
