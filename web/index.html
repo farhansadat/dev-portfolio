@@ -8,11 +8,13 @@
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
 <link rel="icon" href="./assets/icon.svg?v=13" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=16"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=16"></script><script defer src="./signature.js?v=8"></script>
+<link rel="stylesheet" href="./style.css?v=17"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=16"></script><script defer src="./signature.js?v=8"></script>
 <script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=16"></script>
 <script defer src="./playroom.js?v=12"></script>
 <script defer src="./pixels.js?v=11"></script>
 <script defer src="./cv.js?v=16"></script><script defer src="./ambient.js?v=13"></script>
+<meta name="portfolio-contact-relay" content="">
+<script defer src="./contact-form.js?v=17"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -88,12 +90,26 @@
     <div class="contact-intro">
       <p class="eyebrow">Contact</p>
       <h1 id="contact-title" tabindex="-1">Get in touch<span>.</span></h1>
-      <p class="lede">Have a question about a project, a collaboration in mind, or a role you’d like to discuss? Send me a message on LinkedIn.</p>
+      <p class="lede">Have a question about a project, a collaboration in mind, or a role you’d like to discuss? Send me a note.</p>
     </div>
     <div class="contact-options">
-      <a class="primary" id="contact-linkedin" href="https://de.linkedin.com/in/alimullahsadat" referrerpolicy="no-referrer">Message on LinkedIn</a>
-      <a class="secondary" href="https://github.com/farhansadat">View my GitHub</a>
-      <p class="muted">LinkedIn may ask you to sign in.</p>
+      <form class="contact-form" id="contact-form" method="post" aria-describedby="contact-form-status contact-privacy">
+        <h2>Send a message</h2>
+        <div class="contact-fields">
+          <label for="contact-name">Name<input id="contact-name" name="name" autocomplete="name" maxlength="100" required></label>
+          <label for="contact-reply">Reply email<input id="contact-reply" type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <label for="contact-message">Message<textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="3000" required></textarea></label>
+        <input type="hidden" name="_subject" value="New message from the developer portfolio">
+        <div hidden><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <p id="contact-privacy" class="muted">FormSubmit forwards your message and reply address. Please don’t include sensitive information.</p>
+        <button class="primary" type="submit" disabled>Send message</button>
+        <p id="contact-form-status" class="muted" role="status">Email forwarding isn’t active yet. You can message me on LinkedIn instead.</p>
+      </form>
+      <div class="contact-alternatives" aria-label="Other ways to connect">
+        <a class="secondary" id="contact-linkedin" href="https://de.linkedin.com/in/alimullahsadat" referrerpolicy="no-referrer">Message on LinkedIn</a>
+        <a class="secondary" href="https://github.com/farhansadat">View my GitHub</a>
+      </div>
     </div>
   </div>
 </section>

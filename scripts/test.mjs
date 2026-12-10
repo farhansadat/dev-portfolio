@@ -3,7 +3,7 @@ import { strict as assert } from 'node:assert';
 import vm from 'node:vm';
 const root = new URL('../dist/', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
-for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'pixels.js', 'cv.js', 'ambient.js', 'assets/icon.svg']) {
+for (const file of ['app.js', 'projects.js', 'style.css', 'signature.js', 'tracks.js', 'vinyl.js', 'discovery.js', 'explore.js', 'playroom.js', 'pixels.js', 'cv.js', 'ambient.js', 'contact-form.js', 'assets/icon.svg']) {
   assert(html.includes('./'+file));
   await access(new URL(file, root));
 }
@@ -100,3 +100,13 @@ assert.equal((html.match(/href="#contact"/g)||[]).length,4);
 assert.match(html, /href="https:\/\/de\.linkedin\.com\/in\/alimullahsadat"/);
 assert.doesNotMatch(html, /mailto:/i);
 console.log('Contact entry points and professional profile link passed.');
+
+const relayScript = await readFile(new URL('contact-form.js', root), 'utf8');
+const relay = {};
+vm.runInNewContext(relayScript, relay);
+assert.equal(relay.contactRelayUrl('0123456789abcdef0123456789abcdef'), 'https://formsubmit.co/0123456789abcdef0123456789abcdef');
+for (const value of ['', 'example@example.com', '../track', 'https://example.com/form']) assert.equal(relay.contactRelayUrl(value), null);
+assert.match(html, /id="contact-form" method="post"/);
+assert.match(html, /<button class="primary" type="submit" disabled>Send message/);
+assert.match(html, /name="portfolio-contact-relay" content="[a-zA-Z0-9_-]*"/);
+console.log('Contact relay validation, fields and fail-closed behavior passed.');
