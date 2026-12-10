@@ -171,3 +171,19 @@ assert.doesNotMatch(await readFile(new URL('explore.js',root),'utf8'), /#about/)
 assert.doesNotMatch(await readFile(new URL('playroom.js',root),'utf8'), /#about/);
 assert.match(appScript,/path === 'about'\s*\)\s*\{\s*path = 'home'/);
 console.log('Removed About navigation and preserved old About links.');
+
+assert.equal(context.PORTFOLIO.projects.filter(p=>p.featureRank===1).length,1);
+assert(context.PORTFOLIO.projects.filter(p=>p.featureRank).every(p=>Number.isInteger(p.featureRank)));
+for (const slug of ['luna','stormsight','queueup']) {
+  const shot=context.PORTFOLIO.projects.find(p=>p.id===slug);
+  assert.match(shot.image,/dashboard[.]jpg$/);
+  assert(shot.imageCaption);
+}
+assert.match(html,/data-availability="live"/);
+assert.match(html,/data-availability="source"/);
+assert.match(html,/property="og:image" content="https:\/\/farhansadat.github.io\/dev-portfolio\/assets\/portfolio-share[.]jpg"/);
+await access(new URL('assets/portfolio-share.jpg',root));
+await access(new URL('assets/luna-demo-login.jpg',root));
+assert.match(appScript,/Start the walkthrough/);
+assert.match(appScript,/A key technical choice/);
+console.log('Featured gallery, genuine captures, Luna guide, and social preview assets passed.');

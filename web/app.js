@@ -32,6 +32,42 @@ function inlineDemo(project) {
   });
   return player;
 }
+function lunaWalkthrough(player) {
+  const block = node('section', '', 'walkthrough');
+  const title = node('h2', 'Add a coffee expense');
+  title.id = 'luna-walkthrough-title';
+  block.setAttribute('aria-labelledby', title.id);
+  const setup = node('div', '', 'walkthrough-intro');
+  setup.append(node('p', '60-second walkthrough', 'eyebrow'), title,
+    node('p', 'Use the sample budget. The demo sign-in is local and never touches a real account.', 'muted'));
+  const start = node('button', 'Start the walkthrough', 'primary');
+  start.type = 'button';
+  start.addEventListener('click', () => {
+    player.open = true;
+    const summary = player.querySelector('summary');
+    summary.focus({preventScroll:true});
+    summary.scrollIntoView({block:'start'});
+  });
+  setup.append(start);
+  const credentials = node('details', '', 'walkthrough-credentials');
+  credentials.append(node('summary', 'Demo credentials'),
+    node('p', 'Email: demo@example.com'),
+    node('p', 'Password: LunaDemo-2026'));
+  setup.append(credentials);
+  const steps = node('ol', '', 'walkthrough-steps');
+  for (const [label, copy] of [
+    ['Open the sample wallet', 'Turn on the desk lamp, enter the displayed demo credentials, and choose Open sample wallet.'],
+    ['Open the form', 'In the wallet, choose Add Transaction and keep Expense selected.'],
+    ['Enter a coffee', 'Type 4.25, select Dining Out, and enter Coffee as the description. Keep today’s date.'],
+    ['Check the result', 'Choose Add Transaction. Coffee should appear in Recent Transactions, and Monthly Expenses should increase by $4.25.']
+  ]) {
+    const row = node('li');
+    row.append(node('strong', label), node('p', copy, 'muted'));
+    steps.append(row);
+  }
+  block.append(setup, steps);
+  return block;
+}
 function tags(project) {
   const list = node('ul', '', 'tags');
   for (const stack of project.tech) list.append(node('li', stack));
@@ -48,22 +84,35 @@ function options(control, choices) {
 }
 options(category, data.projects.map(project => project.category));
 options(tech, data.projects.flatMap(project => project.tech));
+const availabilityControls = [...document.querySelectorAll('[data-availability]')];
+let availability = '';
+function setAvailability(value) {
+  availability = value;
+  for (const control of availabilityControls) {
+    control.setAttribute('aria-pressed', String(control.dataset.availability === value));
+  }
+}
 function renderGallery() {
   const term = search.value.trim().toLowerCase();
   const projects = data.projects.filter(p => (!category.value || p.category === category.value) &&
     (!tech.value || p.tech.includes(tech.value)) &&
-    [p.title, p.summary, p.category, ...p.tech].join(' ').toLowerCase().includes(term));
+    (!availability || (availability === 'live' ? !!p.demo : !p.demo)) &&
+    [p.title, p.summary, p.category, ...p.tech].join(' ').toLowerCase().includes(term))
+    .sort((a,b) => (a.featureRank ?? Infinity) - (b.featureRank ?? Infinity));
   grid.replaceChildren();
   byId('count').textContent = projects.length + (projects.length === 1 ? ' project' : ' projects');
   for (const project of projects) {
-    const card = node('article', '', 'card'), title = node('h3');
+    const card = node('article', '', 'card' + (project.featureRank === 1 ? ' flagship-card' : '')), title = node('h3');
     const url = '#project/' + project.id;
     const media = node('div', '', 'card-media' + (project.image ? '' : ' illustration'));
     if (project.image) addImage(media, project);
     else { media.textContent = 'FS /'; media.setAttribute('aria-hidden', 'true'); }
     const body = node('div', '', 'card-body');
     title.append(link(project.title, url));
-    body.append(node('p', project.category + ' / ' + project.status, 'eyebrow'), title, node('p', project.summary, 'muted'), tags(project));
+    const meta = node('div', '', 'project-meta');
+    if (project.featureRank === 1) meta.append(node('span', 'Flagship', 'project-flag'));
+    meta.append(node('span', project.category), node('span', project.demo ? project.status : 'Source only', 'project-chip' + (project.demo ? ' has-demo' : '')));
+    body.append(meta, title, node('p', project.summary, 'muted'), tags(project));
     const actions = node('div', '', 'card-actions');
     const study = link('Case study', url);
     study.className = 'secondary';
@@ -83,7 +132,7 @@ function renderGallery() {
   if (!projects.length) {
     const empty = node('div', '', 'card card-body'), reset = node('button', 'Clear filters', 'secondary');
     reset.type = 'button';
-    reset.addEventListener('click', () => {search.value = ''; category.value = ''; tech.value = ''; renderGallery(); search.focus();});
+    reset.addEventListener('click', () => {search.value = ''; category.value = ''; tech.value = ''; setAvailability(''); renderGallery(); search.focus();});
     empty.append(node('p', 'No projects match these filters.'), reset);
     grid.append(empty);
   }
@@ -159,8 +208,28 @@ function route() {
     source.className = 'secondary';
     actions.append(source);
     detail.append(actions);
-    if (project.embedDemo) detail.append(inlineDemo(project));
-    addImage(detail, project, 'detail-media');
+    if (project.embedDemo) {
+      const player = inlineDemo(project);
+      if (project.id === 'luna') detail.append(lunaWalkthrough(player));
+      detail.append(player);
+    }
+    if (project.image) {
+      const figure = node('figure', '', 'case-image');
+      addImage(figure, project, 'detail-media');
+      if (project.imageCaption) figure.append(node('figcaption', project.imageCaption, 'muted'));
+      detail.append(figure);
+    }
+    if (project.id === 'luna') {
+      const screenshot = node('details', '', 'case-login');
+      screenshot.append(node('summary', 'See the demo sign-in screen'));
+      addImage(screenshot, {image:'./assets/luna-demo-login.jpg',imageAlt:'Original Luna sign-in screen with a lit desk lamp and fictional demo credentials'}, 'detail-media');
+      detail.append(screenshot);
+    }
+    if (project.technicalChoice) {
+      const section = node('div', '', 'detail-section');
+      section.append(node('h2', 'A key technical choice'), node('p', project.technicalChoice, 'muted'));
+      detail.append(section);
+    }
     if (project.highlights?.length) {
       const section = node('div', '', 'detail-section');
       const highlights = node('ul', '', 'highlights');
@@ -195,6 +264,9 @@ toggle.addEventListener('click', () => {
 search.addEventListener('input', renderGallery);
 category.addEventListener('change', renderGallery);
 tech.addEventListener('change', renderGallery);
+for (const control of availabilityControls) {
+  control.addEventListener('click', () => {setAvailability(control.dataset.availability); renderGallery();});
+}
 addEventListener('hashchange', route);
 const recent=byId('github-projects');
 for(const project of data.projects.filter(entry=>entry.origin==='github')){

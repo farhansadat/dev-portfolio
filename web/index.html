@@ -7,9 +7,16 @@
 <meta property="og:title" content="Farhan Sadat | Software Portfolio">
 <meta property="og:description" content="Software projects, case studies, and interactive demos.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://farhansadat.github.io/dev-portfolio/">
+<meta property="og:image" content="https://farhansadat.github.io/dev-portfolio/assets/portfolio-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Farhan Sadat’s FS logo and a screenshot of the Luna dashboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://farhansadat.github.io/dev-portfolio/assets/portfolio-share.jpg">
 <link rel="icon" href="./assets/icon.svg?v=13" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css?v=21"><script defer src="./projects.js?v=11"></script><script defer src="./app.js?v=21"></script><script defer src="./signature.js?v=8"></script>
-<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=21"></script>
+<link rel="stylesheet" href="./style.css?v=22"><script defer src="./projects.js?v=22"></script><script defer src="./app.js?v=22"></script><script defer src="./signature.js?v=8"></script>
+<script defer src="./tracks.js?v=8"></script><script defer src="./vinyl.js?v=9"></script><script defer src="./discovery.js?v=8"></script><script defer src="./explore.js?v=22"></script>
 <script defer src="./playroom.js?v=21"></script>
 <script defer src="./pixels.js?v=11"></script>
 <script defer src="./cv.js?v=16"></script><script defer src="./ambient.js?v=13"></script>
@@ -55,7 +62,7 @@
   <section class="manifest ambient-surface" aria-labelledby="tour-title"><div class="ambient ambient-left" aria-hidden="true"></div>
     <div class="wrap manifest-inner"><div><p class="eyebrow">Project walkthrough</p><h2 id="tour-title">Take Luna for a spin.</h2><p>Start with the dashboard or see how the demo was built.</p>
     <div class="tour-options" role="group" aria-label="Walkthrough mode"><button class="secondary" type="button" aria-pressed="true" data-tour="demo">Try it</button><button class="secondary" type="button" aria-pressed="false" data-tour="build">How it works</button></div></div>
-    <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.</p>
+    <article class="tour-card" id="tour-card"><p class="eyebrow" id="tour-label">Interactive demo</p><h3 id="tour-name">Make a sample transaction.</h3><p id="tour-copy">Open the sample wallet, add a $4.25 coffee expense, and see the dashboard update. No real account needed.</p>
     <a class="secondary" id="tour-link" href="#project/luna">Open Luna’s case study</a></article></div>
   </section>
   <section class="wrap github-shelf" aria-labelledby="github-title"><div><p class="eyebrow">From GitHub</p><h2 id="github-title">More projects to explore.</h2><p class="muted">See what each project does, try it when there’s a live version, or read the original code.</p></div><ul id="github-projects"></ul></section>
@@ -132,8 +139,13 @@
 <section class="wrap library ambient-surface" id="projects" aria-labelledby="projects-title" hidden>
   <div class="ambient" aria-hidden="true"></div>
   <p class="eyebrow">Project library</p><h1 id="projects-title" tabindex="-1">Projects<span>.</span></h1>
-  <p class="lede">Explore working applications, try the demos, or get into the code.</p>
+  <p class="lede">Start with the featured projects, then explore the rest of the library.</p>
   <details class="filter-panel"><summary>Search and filter</summary><div class="filters"><label>Search<input type="search" id="search" placeholder="Search projects" autocomplete="off"></label><label>Category<select id="category"><option value="">All categories</option></select></label><label>Technology<select id="tech"><option value="">Any stack</option></select></label></div></details>
+  <div class="project-modes" role="group" aria-label="Project availability">
+    <button class="secondary" type="button" data-availability="" aria-pressed="true">All projects</button>
+    <button class="secondary" type="button" data-availability="live" aria-pressed="false">Try it live</button>
+    <button class="secondary" type="button" data-availability="source" aria-pressed="false">Source only</button>
+  </div>
   <p id="count" class="project-count" role="status"></p><div id="grid" class="grid"></div>
   <div class="contact-nudge"><p>Want to talk about a project?</p><a class="secondary" href="#contact">Get in touch</a></div>
 </section>

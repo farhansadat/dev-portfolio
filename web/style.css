@@ -304,3 +304,26 @@ input[type=range]{accent-color:var(--accent);min-height:29px;padding:0;cursor:po
 .cv-portrait{display:block;width:100%;height:auto;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;object-fit:cover;background:var(--panel);box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
 .cv-identity .cv-name{margin-top:.55rem}
 @media(max-width:620px){.cv-header{flex-wrap:wrap}.cv-header h1{font-size:clamp(2rem,7.8vw,3rem)}}
+
+/* Gallery cards distinguish runnable projects from source-only entries. */
+.project-modes{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
+.project-modes [aria-pressed=true]{border-color:var(--accent);background:var(--solid);color:var(--accent)}
+.project-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.42rem .65rem;color:var(--muted);font-size:.875rem}
+.project-chip,.project-flag{border:1px solid var(--line);border-radius:1rem;padding:.12rem .58rem}
+.project-chip.has-demo,.project-flag{color:var(--accent);border-color:var(--accent);background:var(--solid)}
+.flagship-card{border-color:color-mix(in srgb,var(--accent),var(--line) 45%)}
+.case-image{margin:2rem 0 0}
+.case-image .detail-media{margin:0}
+.case-image figcaption{font-size:.875rem;margin-top:.5rem}
+.walkthrough{display:grid;grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.2rem,4vw,2.5rem);padding:clamp(1rem,3vw,2rem);background:var(--panel);border:1px solid var(--line);border-radius:1rem;margin-top:1.75rem}
+.walkthrough h2{font-size:clamp(1.45rem,3vw,2.4rem);margin:.35rem 0 .65rem}
+.walkthrough .primary{margin-top:1rem}
+.walkthrough-steps{margin:0;padding-left:1.4rem;display:grid;gap:.75rem}
+.walkthrough-steps li::marker{font-family:var(--mono);color:var(--accent)}
+@media(max-width:680px){.walkthrough{grid-template-columns:minmax(0,1fr)}}
+
+.walkthrough-credentials{margin-top:.7rem;font-size:.925rem}
+.walkthrough-credentials p{font-family:var(--mono);font-size:.875rem;overflow-wrap:anywhere}
+.walkthrough-credentials p:first-of-type{margin-top:.35rem}
+.case-login{margin-top:1rem}
+.case-login .detail-media{margin-top:.65rem}

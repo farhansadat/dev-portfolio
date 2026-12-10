@@ -1,8 +1,8 @@
 'use strict';
 (() => {
   const tour = {
-    demo:['Interactive demo','Make a sample transaction.','Open the original Luna interface, add a coffee expense, and see the dashboard update. No account needed.','Open Luna’s case study','#project/luna'],
-    build:['Behind the build','Same dashboard, separate data.','The demo keeps Luna’s original React interface and swaps the backend for fictional accounts and browser-local edits.','Read the implementation notes','https://github.com/farhansadat/dev-portfolio/blob/d60ad0797ecd705b2461c9f9786952c7a53e38a4/demos/luna/README.md']
+    demo:['Interactive demo','Make a sample transaction.','Open the sample wallet, add a $4.25 coffee expense, and see the dashboard update. No real account needed.','Open Luna’s case study','#project/luna'],
+    build:['Behind the build','Same dashboard, separate data.','The demo keeps Luna’s original React interface and swaps the backend for fictional accounts and browser-local edits.','Read the implementation notes','https://github.com/farhansadat/dev-portfolio/tree/main/demos/luna']
   };
   const nav = document.querySelectorAll('[data-tour]');
   const fields = ['tour-label','tour-name','tour-copy','tour-link'].map(id=>document.getElementById(id));

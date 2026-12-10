@@ -1,6 +1,7 @@
 globalThis.PORTFOLIO = {
   projects: [{
     id: 'luna',
+    featureRank: 1,
     title: 'Luna',
     category: 'Finance',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
@@ -8,15 +9,18 @@ globalThis.PORTFOLIO = {
     summary: 'A personal finance dashboard that brings transactions, accounts, and savings goals together.',
     description: 'Luna is a React and TypeScript application for tracking expenses and income across accounts, categorizing spending, and monitoring savings goals. Supabase supports authentication and persistence.',
     highlights: ['Track transactions across multiple accounts', 'Explore spending by category and track savings goals', 'Use Supabase for authentication and data storage'],
-    image: 'https://raw.githubusercontent.com/farhansadat/Luna-Expense-Tracker/afb29a1a2c6af43d5e61285f99f4c88be6aef6fb/screenshots/Dashboard.png',
-    imageAlt: 'Original Luna dashboard screenshot showing accounts, charts, and savings goals',
+    image: './assets/luna-dashboard.jpg',
+    imageCaption: 'Luna dashboard with fictional sample data.',
+    imageAlt: 'Luna demo dashboard showing sample account balances, monthly totals, an income and expense chart, and savings goals',
     repository: 'https://github.com/farhansadat/Luna-Expense-Tracker',
     demo: 'https://luna-try-demo.gentleoats16.chatgpt.site/',
     demoLabel: 'Try Luna',
     embedDemo: true,
-    demoNote: 'The demo uses fictional data and does not require an account. Edits stay in your browser. AI and receipt uploads are not available in the demo.'
+    technicalChoice: 'The demo uses the original React dashboard with a browser-local data adapter in place of a live Supabase connection. The mock sign-in is local too. Visitors can try transactions without a real account, network credentials, or access to anyone’s finances.',
+    demoNote: 'The demo uses fictional data and asks only for the displayed demo credentials, not a real account. Edits stay in your browser. AI and receipt uploads are not available in the demo.'
   }, {
     id: 'stormsight',
+    featureRank: 2,
     title: 'StormSight',
     category: 'Weather',
     tech: ['JavaScript', 'CSS', 'OpenWeatherMap', 'Netlify Functions'],
@@ -24,15 +28,16 @@ globalThis.PORTFOLIO = {
     summary: 'A weather dashboard for checking forecasts, air quality, and maps by city.',
     description: 'StormSight lets you look up a city and explore local weather. A browser dashboard displays current conditions and forecasts, while Netlify Functions connect to the weather service.',
     highlights: ['Look up weather by city', 'Explore conditions on an interactive map', 'Fetch weather data through Netlify Functions'],
-    image: './assets/stormsight-art.svg',
-    imageAlt: 'Project illustration of a radar display and weather forecast card',
-    artwork: true,
+    image: './assets/stormsight-dashboard.jpg',
+    imageAlt: 'StormSight dashboard showing Cologne weather, hourly forecasts, and air quality',
+    imageCaption: 'Screenshot of the live StormSight dashboard. Weather readings change over time.',
     origin: 'github',
     repository: 'https://github.com/farhansadat/StormSight',
     demo: 'https://stormsight.netlify.app/',
     demoLabel: 'Open StormSight'
   }, {
     id: 'queueup',
+    featureRank: 3,
     title: 'QueueUp Pro',
     category: 'Business tools',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Express'],
@@ -40,9 +45,9 @@ globalThis.PORTFOLIO = {
     summary: 'A QR-based queue system for businesses that serve customers in person.',
     description: 'QueueUp Pro gives customers a way to join a service queue and gives staff tools to manage it. The source includes QR generation, real-time queue components, and a monitor view.',
     highlights: ['Join a queue through a QR code', 'Display queue updates on a shared monitor', 'Manage queue entries and staff assignments'],
-    image: './assets/queueup-art.svg',
-    imageAlt: 'Project illustration showing a QR code and example queue tickets',
-    artwork: true,
+    image: './assets/queueup-dashboard.jpg',
+    imageAlt: 'QueueUp Pro dashboard with fictional customers in a demo barber shop queue',
+    imageCaption: 'Local QueueUp Pro dashboard capture with sample data. No live demo is published.',
     origin: 'github',
     repository: 'https://github.com/farhansadat/Queup'
   }, {
